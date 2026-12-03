@@ -1,0 +1,39 @@
+{
+  "source_archive": "EVCO_IntegralR2_v20260717_045005_package.zip",
+  "source_archive_sha256": "4f378a81021f86017c997f16717651d91d4a9a92e849609cdb0f86df5a28c303",
+  "archive_directory": "EVCO_IntegralR2_v20260717_045005",
+  "restored_without_modification": {
+    "EVCO_dtlz2_verification_output_v20260717_045005.txt": "8a8bc7599a3d47c4684a43dae5564d04ae91942c80c69218620f69f991f877e2",
+    "benchmark_integral_r2_3d_subdivision.py": "2a832777c642cf8d79085f057a1bd4075eaf553d25c53e5ef504919b9cceb32e",
+    "benchmark_integral_r2_dtlz2.py": "084524bd5ec99a470e2049ecad5d82a6c5e309222dc6d32cc692d63acae7374c",
+    "integral_r2_2d.py": "f65d3b52b676c7e5154d41837fc86875240b627613e8c52ba62d46bbedf6ae1c",
+    "integral_r2_2d_verification_v20260717_045005.csv": "9bcbcebe8cf43fe9f38a96300720be6d2e943daab5e07a7ea70af0c66dfe6f55",
+    "integral_r2_3d_dtlz2_cpu_v20260717_045005.csv": "71d162e25f262b35a042d545ba3998213f2c0c40c8f4c7dce595c39811605368",
+    "integral_r2_3d_subdivision_results.csv": "fd66b9d594dbc9a5a04c022ff79b06be110c81fdb3d73171af4514eb07ff9897",
+    "integral_r2_4d_dtlz2_cpu_v20260717_045005.csv": "3dccae38ff499fcbedf43e1075dc749b5983becada43ce8a6f3baf62957559b4",
+    "integral_r2_tree_free.py": "7ccdeccf6e73a29c240462d60888c5c263fd125253bbdd908094884d52796004",
+    "integral_r2_tree_free_4d.py": "a9cf697dbdc0548c8af5b538f13594aae8a1e5d24eded6d57b6776292cf5c57f",
+    "r2_subdivision3d.py": "ea3e0d8030e94cda0254a03a061cd2514be1287e51773767d1461367f3daa143",
+    "three_dimensional_subdivision_output.txt": "7303f221f65f9edf56477ba2524c596d8a865886badc01f4682bf53907f93f5b"
+  },
+  "filename_compatibility": {
+    "integral_r2_3d.py": "integral_r2_tree_free.py",
+    "integral_r2_4d.py": "integral_r2_tree_free_4d.py",
+    "benchmark_dtlz2.py": "benchmark_integral_r2_dtlz2.py",
+    "verify_complexity_gadgets.py": "sanity_checks.py"
+  },
+  "historical_environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "platform": "Linux-4.4.0-x86_64-with-glibc2.41",
+    "shapely": "not recorded in the recovered archive",
+    "geos": "not recorded in the recovered archive"
+  },
+  "notes": [
+    "The historical CSV and text files are restored byte-for-byte.",
+    "The canonical evaluator and benchmark sources are restored byte-for-byte.",
+    "The compatibility benchmark uses the recovered functions and writes to a separate output directory.",
+    "The current rerun environment and results are recorded under reproducibility/rerun-20261203.",
+    "The recovered subdivision and simplex benchmark driver uses time.perf_counter and reports elapsed wall time. The supplement labels the subdivision table as process CPU time. This label requires author review."
+  ]
+}

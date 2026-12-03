@@ -1,0 +1,241 @@
+{
+  "generated_at_utc": "2026-12-03T05:54:53.167445+00:00",
+  "suite": "all",
+  "python": "3.12.2",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "numpy": "2.3.5",
+  "shapely": "2.1.2",
+  "geos": "3.13.1",
+  "source_sha256": {
+    "integral_r2_2d.py": "f65d3b52b676c7e5154d41837fc86875240b627613e8c52ba62d46bbedf6ae1c",
+    "integral_r2_tree_free.py": "7ccdeccf6e73a29c240462d60888c5c263fd125253bbdd908094884d52796004",
+    "integral_r2_tree_free_4d.py": "a9cf697dbdc0548c8af5b538f13594aae8a1e5d24eded6d57b6776292cf5c57f",
+    "r2_subdivision3d.py": "ea3e0d8030e94cda0254a03a061cd2514be1287e51773767d1461367f3daa143",
+    "benchmark_integral_r2_dtlz2.py": "084524bd5ec99a470e2049ecad5d82a6c5e309222dc6d32cc692d63acae7374c",
+    "benchmark_integral_r2_3d_subdivision.py": "2a832777c642cf8d79085f057a1bd4075eaf553d25c53e5ef504919b9cceb32e",
+    "reproduce_comparison_tables.py": "3be989da3686177ef4efe9a46c76ab8b3c898b77cf06618ad7d280e667fb957e",
+    "integral_r2_3d.py": "6fdcbec040755b1ab9954fd18170eca76d3d61a7c337d5f728ab874597e4e165",
+    "integral_r2_4d.py": "9fbee72c0d151b6e23b5988fc32a65845004773b66cb07ceb3f8a7a1151001c1",
+    "benchmark_dtlz2.py": "3a9ec889bb2e2502fa86deccd24936a98a2324818887f6b4a8cd4ce96e282769"
+  },
+  "reference_sha256": {
+    "integral_r2_2d_verification_v20260717_045005.csv": "9bcbcebe8cf43fe9f38a96300720be6d2e943daab5e07a7ea70af0c66dfe6f55",
+    "integral_r2_3d_dtlz2_cpu_v20260717_045005.csv": "71d162e25f262b35a042d545ba3998213f2c0c40c8f4c7dce595c39811605368",
+    "integral_r2_4d_dtlz2_cpu_v20260717_045005.csv": "3dccae38ff499fcbedf43e1075dc749b5983becada43ce8a6f3baf62957559b4",
+    "integral_r2_3d_subdivision_results.csv": "fd66b9d594dbc9a5a04c022ff79b06be110c81fdb3d73171af4514eb07ff9897",
+    "three_dimensional_subdivision_output.txt": "7303f221f65f9edf56477ba2524c596d8a865886badc01f4682bf53907f93f5b"
+  },
+  "comparison_tolerances": {
+    "relative": 1e-10,
+    "absolute": 1e-12
+  },
+  "dtlz2_sampling": {
+    "base_seed": 20260717,
+    "seed_rule": "base seed plus dimension",
+    "sizes": [
+      20,
+      50,
+      100,
+      200,
+      500
+    ],
+    "prefix_samples": true
+  },
+  "dtlz2_timing": {
+    "clock": "time.process_time_ns",
+    "calibration_target_cpu_seconds": 0.1,
+    "repeats_3d": 7,
+    "repeats_4d": 5,
+    "statistic": "median CPU seconds per full evaluator call"
+  },
+  "subdivision_timing": {
+    "clock": "time.perf_counter",
+    "kind": "elapsed wall time",
+    "perspective_batches": 7,
+    "calls_per_batch": 250,
+    "subdivision_calls": 1
+  },
+  "simplex_4d_sampling": {
+    "sizes": [
+      16,
+      32,
+      64
+    ],
+    "seed_rule": "1000 plus sample size"
+  },
+  "simplex_4d_timing": {
+    "clock": "time.perf_counter",
+    "kind": "elapsed wall time",
+    "repeats": [
+      7,
+      7,
+      5
+    ]
+  },
+  "comparisons": [
+    {
+      "file": "integral_r2_2d_verification_v20260717_045005.csv",
+      "rows": 5,
+      "maximum_absolute_numerical_difference": 0.0
+    },
+    {
+      "file": "integral_r2_3d_dtlz2_cpu_v20260717_045005.csv",
+      "rows": 5,
+      "maximum_absolute_numerical_difference": 0.0
+    },
+    {
+      "file": "integral_r2_4d_dtlz2_cpu_v20260717_045005.csv",
+      "rows": 5,
+      "maximum_absolute_numerical_difference": 0.0
+    },
+    {
+      "file": "integral_r2_3d_subdivision_results.csv",
+      "rows": 4,
+      "maximum_absolute_numerical_difference": 0.0
+    },
+    {
+      "file": "integral_r2_4d_simplex_results.csv",
+      "rows": 3,
+      "maximum_absolute_numerical_difference": 2.2551405187698492e-17
+    }
+  ],
+  "seven_point_example": {
+    "box_count": 11,
+    "hypervolume": 128.0,
+    "boxes": [
+      {
+        "lower": [
+          0.0,
+          0.0,
+          7.0
+        ],
+        "upper": [
+          2.0,
+          2.0,
+          8.0
+        ]
+      },
+      {
+        "lower": [
+          0.0,
+          0.0,
+          6.0
+        ],
+        "upper": [
+          1.0,
+          3.0,
+          7.0
+        ]
+      },
+      {
+        "lower": [
+          1.0,
+          0.0,
+          6.0
+        ],
+        "upper": [
+          2.0,
+          2.0,
+          7.0
+        ]
+      },
+      {
+        "lower": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "upper": [
+          4.0,
+          4.0,
+          6.0
+        ]
+      },
+      {
+        "lower": [
+          4.0,
+          0.0,
+          3.0
+        ],
+        "upper": [
+          6.0,
+          1.0,
+          5.0
+        ]
+      },
+      {
+        "lower": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "upper": [
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      {
+        "lower": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "upper": [
+          1.0,
+          6.0,
+          4.0
+        ]
+      },
+      {
+        "lower": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "upper": [
+          3.0,
+          5.0,
+          1.0
+        ]
+      },
+      {
+        "lower": [
+          3.0,
+          0.0,
+          0.0
+        ],
+        "upper": [
+          4.0,
+          4.0,
+          1.0
+        ]
+      },
+      {
+        "lower": [
+          4.0,
+          0.0,
+          0.0
+        ],
+        "upper": [
+          5.0,
+          2.0,
+          3.0
+        ]
+      },
+      {
+        "lower": [
+          5.0,
+          0.0,
+          0.0
+        ],
+        "upper": [
+          6.0,
+          1.0,
+          3.0
+        ]
+      }
+    ]
+  }
+}
