@@ -33,10 +33,18 @@ integration step.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from itertools import product
-from typing import List, Sequence, Tuple
+from pathlib import Path
+from statistics import median
+from typing import Callable, List, Sequence, Tuple
+import argparse
 import csv
+import hashlib
+import json
 import math
+import os
+import platform
 import time
 
 import numpy as np
@@ -46,10 +54,76 @@ Box = Tuple[float, float, float, float, float, float]  # xlo,xhi,ylo,yhi,zlo,zhi
 
 @dataclass
 class PerspectiveResult:
+    """One evaluation; its raw CPU delta can be zero on a coarse CPU clock.
+
+    Use benchmark_process_cpu for short-call performance measurements. The
+    verification CSV uses that batched measurement, not this single-call delta.
+    """
+
     value: float
     num_union_boxes: int
     num_integrated_boxes: int
     cpu_seconds: float
+
+
+@dataclass(frozen=True)
+class CpuTiming:
+    """CPU durations of equal-size batches, excluding warm-up and calibration."""
+
+    calls_per_batch: int
+    batch_cpu_nanoseconds: Tuple[int, ...]
+
+    @property
+    def seconds_per_call(self) -> Tuple[float, ...]:
+        return tuple(ns / (1e9 * self.calls_per_batch) for ns in self.batch_cpu_nanoseconds)
+
+    @property
+    def median_seconds_per_call(self) -> float:
+        return median(self.seconds_per_call)
+
+
+def benchmark_process_cpu(function: Callable[[], object], *, repeats: int = 7,
+                          min_batch_seconds: float = 0.25,
+                          max_batch_calls: int = 1 << 20) -> CpuTiming:
+    """Measure complete calls in batches long enough for a coarse CPU clock.
+
+    Integer nanosecond units avoid floating-point timestamp subtraction but
+    do not improve the clock's actual resolution. Batch sizes double until
+    the CPU duration reaches the target. Seven equal-size batches are then
+    measured by default. If any is too short, increase the batch size and
+    repeat the measurements. Never substitute wall time or a positive floor.
+    Input construction should be outside ``function``. Function-call and
+    Python loop overhead are included; warm-up/calibration are not reported.
+    """
+    if not isinstance(repeats, int) or repeats < 1:
+        raise ValueError("repeats must be a positive integer")
+    if not math.isfinite(min_batch_seconds) or min_batch_seconds <= 0.0:
+        raise ValueError("min_batch_seconds must be finite and positive")
+    if not isinstance(max_batch_calls, int) or max_batch_calls < 1:
+        raise ValueError("max_batch_calls must be a positive integer")
+    target_ns = max(1, math.ceil(min_batch_seconds * 1e9))
+
+    def measure(calls: int) -> int:
+        start = time.process_time_ns()
+        for _ in range(calls):
+            function()
+        return time.process_time_ns() - start
+
+    def increase(calls: int) -> int:
+        if calls >= max_batch_calls:
+            raise RuntimeError("CPU timing target was not reached; increase max_batch_calls "
+                               "or check the process CPU clock")
+        return min(2 * calls, max_batch_calls)
+
+    function()  # Untimed warm-up, followed by untabulated calibration.
+    calls = 1
+    while measure(calls) < target_ns:
+        calls = increase(calls)
+    while True:
+        durations = tuple(measure(calls) for _ in range(repeats))
+        if min(durations) >= target_ns:
+            return CpuTiming(calls, durations)
+        calls = increase(calls)
 
 
 def validate_positive_points(points: Sequence[Sequence[float]]) -> np.ndarray:
@@ -207,7 +281,7 @@ def decompose_union_boxes_sweep(corners: Sequence[Sequence[float]], tol: float =
 
 def perspective_r2_improvement(points: Sequence[Sequence[float]], anchor: Sequence[float]) -> PerspectiveResult:
     """Compute R2({anchor}) - R2(points) by perspective-weighted boxes."""
-    start = time.process_time()
+    start = time.process_time_ns()
     pts = validate_positive_points(points)
     anchor = np.asarray(anchor, dtype=float)
     if anchor.shape != (3,) or np.any(anchor <= 0.0):
@@ -226,7 +300,8 @@ def perspective_r2_improvement(points: Sequence[Sequence[float]], anchor: Sequen
         for piece in subtract_box(box, anchor_box):
             value += weighted_box_integral(piece)
             integrated += 1
-    return PerspectiveResult(float(value), len(union_boxes), integrated, time.process_time() - start)
+    return PerspectiveResult(float(value), len(union_boxes), integrated,
+                             (time.process_time_ns() - start) / 1e9)
 
 
 def perspective_r2_value(points: Sequence[Sequence[float]], anchor: Sequence[float] | None = None) -> PerspectiveResult:
@@ -236,7 +311,7 @@ def perspective_r2_value(points: Sequence[Sequence[float]], anchor: Sequence[flo
     chosen automatically: 1.1 * max(points, axis=0).  Any strictly dominated
     anchor gives the same final R2(P) up to floating point roundoff.
     """
-    start = time.process_time()
+    start = time.process_time_ns()
     pts = validate_positive_points(points)
     if anchor is None:
         anchor = 1.1 * pts.max(axis=0)
@@ -244,7 +319,7 @@ def perspective_r2_value(points: Sequence[Sequence[float]], anchor: Sequence[flo
     r2_anchor = single_point_r2_perspective(anchor)
     gain = perspective_r2_improvement(pts, anchor)
     return PerspectiveResult(r2_anchor - gain.value, gain.num_union_boxes, gain.num_integrated_boxes,
-                             time.process_time() - start)
+                             (time.process_time_ns() - start) / 1e9)
 
 
 def monte_carlo_r2_value(points: Sequence[Sequence[float]], samples: int = 200_000, seed: int = 0) -> Tuple[float, float]:
@@ -308,13 +383,21 @@ def example_instances() -> List[Tuple[str, np.ndarray, np.ndarray]]:
     ]
 
 
-def run_verification_csv(path: str = "verification_results.csv", samples: int = 100_000) -> None:
+def run_verification_csv(path: str = "verification_results.csv", samples: int = 100_000, *,
+                         timing_repeats: int = 7, min_batch_cpu_seconds: float = 0.25) -> None:
+    """Write numerical comparisons, batched CPU times, and a metadata sidecar."""
+    import r2_subdivision3d
+    import shapely
     from r2_subdivision3d import exact_r2_3d  # local file bundled with this script
 
     rows = []
+    timing_details = []
     for name, pts, anchor in example_instances():
         persp_abs = perspective_r2_value(pts, anchor)
         persp_gain = perspective_r2_improvement(pts, anchor)
+        cpu = benchmark_process_cpu(lambda: perspective_r2_value(pts, anchor),
+                                    repeats=timing_repeats,
+                                    min_batch_seconds=min_batch_cpu_seconds)
         sub_set = exact_r2_3d(pts).value
         sub_anchor = exact_r2_3d(np.array([anchor])).value
         sub_gain = sub_anchor - sub_set
@@ -336,14 +419,68 @@ def run_verification_csv(path: str = "verification_results.csv", samples: int = 
             "mc_improvement_95ci_halfwidth": f"{1.96*se_gain:.3e}",
             "union_boxes": persp_gain.num_union_boxes,
             "integrated_boxes_after_anchor_subtraction": persp_gain.num_integrated_boxes,
-            "cpu_seconds_perspective_r2": f"{persp_abs.cpu_seconds:.6f}",
+            "cpu_seconds_perspective_r2": f"{cpu.median_seconds_per_call:.9e}",
+            "cpu_seconds_perspective_r2_min": f"{min(cpu.seconds_per_call):.9e}",
+            "cpu_seconds_perspective_r2_max": f"{max(cpu.seconds_per_call):.9e}",
+            "cpu_timing_calls_per_batch": cpu.calls_per_batch,
+            "cpu_timing_repeats": len(cpu.batch_cpu_nanoseconds),
         })
-    with open(path, "w", newline="") as f:
+        timing_details.append({
+            "instance": name,
+            "calls_per_batch": cpu.calls_per_batch,
+            "batch_cpu_nanoseconds": list(cpu.batch_cpu_nanoseconds),
+            "seconds_per_call": list(cpu.seconds_per_call),
+            "median_seconds_per_call": cpu.median_seconds_per_call,
+        })
+    with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)
 
+    clock = time.get_clock_info("process_time")
+    metadata = {
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "python": platform.python_version(),
+        "python_implementation": platform.python_implementation(),
+        "numpy": np.__version__,
+        "shapely": shapely.__version__,
+        "geos": shapely.geos_version_string,
+        "platform": platform.platform(),
+        "machine": platform.machine(),
+        "processor": platform.processor(),
+        "logical_cpus": os.cpu_count(),
+        "source_sha256": {
+            Path(source).name: hashlib.sha256(Path(source).read_bytes()).hexdigest()
+            for source in [__file__, r2_subdivision3d.__file__]
+        },
+        "cpu_timing": {
+            "clock": "time.process_time_ns",
+            "implementation": clock.implementation,
+            "reported_clock_resolution_seconds": clock.resolution,
+            "statistic": "median CPU seconds per complete call across equal-size batches",
+            "minimum_batch_cpu_seconds": min_batch_cpu_seconds,
+            "repeats": timing_repeats,
+            "warmup_calls": 1,
+            "calibration_included": False,
+            "scope": "perspective_r2_value(points, anchor): validation, anchor reconstruction, "
+                     "reciprocals, transparent z-sweep, and weighted integration; "
+                     "includes Python call/loop and internal timer overhead",
+            "excluded": "input construction, subdivision and Monte Carlo comparisons, file writing",
+            "batches": timing_details,
+        },
+        "monte_carlo": {"samples": samples, "absolute_seed": 42, "improvement_seed": 43},
+    }
+    metadata_path = Path(path).with_suffix(".metadata.json")
+    metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+
 
 if __name__ == "__main__":
-    run_verification_csv()
-    print("wrote verification_results.csv")
+    parser = argparse.ArgumentParser(description="Verify integral R2 values and measure batched CPU time.")
+    parser.add_argument("--output", default="verification_results.csv")
+    parser.add_argument("--samples", type=int, default=100_000)
+    parser.add_argument("--timing-repeats", type=int, default=7)
+    parser.add_argument("--min-batch-cpu-seconds", type=float, default=0.25)
+    args = parser.parse_args()
+    run_verification_csv(args.output, args.samples, timing_repeats=args.timing_repeats,
+                         min_batch_cpu_seconds=args.min_batch_cpu_seconds)
+    print(f"wrote {args.output} and {Path(args.output).with_suffix('.metadata.json')}")

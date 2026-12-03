@@ -1,0 +1,104 @@
+{
+  "generated_at_utc": "2026-12-03T05:22:58.117094+00:00",
+  "python": "3.12.2",
+  "python_implementation": "CPython",
+  "numpy": "2.3.5",
+  "shapely": "2.1.2",
+  "geos": "3.13.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_cpus": 16,
+  "source_sha256": {
+    "integral_r2_perspective.py": "4c3a5ac468a523c8fd2290c9ece1638dd3f917b7e4eede2c4eb707cc463a2e08",
+    "r2_subdivision3d.py": "ea3e0d8030e94cda0254a03a061cd2514be1287e51773767d1461367f3daa143"
+  },
+  "cpu_timing": {
+    "clock": "time.process_time_ns",
+    "implementation": "GetProcessTimes()",
+    "reported_clock_resolution_seconds": 1e-07,
+    "statistic": "median CPU seconds per complete call across equal-size batches",
+    "minimum_batch_cpu_seconds": 0.25,
+    "repeats": 7,
+    "warmup_calls": 1,
+    "calibration_included": false,
+    "scope": "perspective_r2_value(points, anchor): validation, anchor reconstruction, reciprocals, transparent z-sweep, and weighted integration; includes Python call/loop and internal timer overhead",
+    "excluded": "input construction, subdivision and Monte Carlo comparisons, file writing",
+    "batches": [
+      {
+        "instance": "three_point_front",
+        "calls_per_batch": 2048,
+        "batch_cpu_nanoseconds": [
+          453125000,
+          406250000,
+          437500000,
+          437500000,
+          406250000,
+          375000000,
+          421875000
+        ],
+        "seconds_per_call": [
+          0.00022125244140625,
+          0.0001983642578125,
+          0.000213623046875,
+          0.000213623046875,
+          0.0001983642578125,
+          0.00018310546875,
+          0.00020599365234375
+        ],
+        "median_seconds_per_call": 0.00020599365234375
+      },
+      {
+        "instance": "four_point_front",
+        "calls_per_batch": 2048,
+        "batch_cpu_nanoseconds": [
+          500000000,
+          484375000,
+          468750000,
+          484375000,
+          484375000,
+          468750000,
+          515625000
+        ],
+        "seconds_per_call": [
+          0.000244140625,
+          0.00023651123046875,
+          0.0002288818359375,
+          0.00023651123046875,
+          0.00023651123046875,
+          0.0002288818359375,
+          0.00025177001953125
+        ],
+        "median_seconds_per_call": 0.00023651123046875
+      },
+      {
+        "instance": "five_point_front",
+        "calls_per_batch": 1024,
+        "batch_cpu_nanoseconds": [
+          296875000,
+          296875000,
+          312500000,
+          281250000,
+          281250000,
+          328125000,
+          312500000
+        ],
+        "seconds_per_call": [
+          0.0002899169921875,
+          0.0002899169921875,
+          0.00030517578125,
+          0.000274658203125,
+          0.000274658203125,
+          0.0003204345703125,
+          0.00030517578125
+        ],
+        "median_seconds_per_call": 0.0002899169921875
+      }
+    ]
+  },
+  "monte_carlo": {
+    "samples": 100000,
+    "absolute_seed": 42,
+    "improvement_seed": 43
+  }
+}
