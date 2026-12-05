@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-05T16:55:09.978786+00:00",
+  "created_utc": "2026-12-05T17:04:17.057352+00:00",
   "python": "3.12.2",
   "platform": "Windows-11-10.0.26200-SP0",
   "cpu_model": "AMD Ryzen 7 5800H with Radeon Graphics",
@@ -13,16 +13,16 @@
     2.0
   ],
   "hv_reference": [
-    1.1,
-    1.1,
-    1.1
+    1.0,
+    1.0,
+    1.0
   ],
   "r2_ideal_point": [
     0.0,
     0.0,
     0.0
   ],
-  "reference_choice": "All fronts have unit axis intercepts. The common HV reference adds a 0.1 margin to every coordinate of the true nadir (1,1,1).",
+  "reference_choice": "The common HV reference is the true nadir (1,1,1) of all three unit-intercept fronts. The R2 ideal point is (0,0,0).",
   "sampling": "The first 100 sphere points from seed 20260720, with the same Lame power map as benchmark_lame_3d.py. One point set per shape, with no added axis endpoints.",
   "r2_measure": "Unnormalised coordinate simplex integral. The simplex mass is 1/2.",
   "hv_algorithm": "emit_boxes_3d on corners r-p, followed by ordinary box volumes",
@@ -77,12 +77,12 @@
     }
   ],
   "checks": {
-    "maximum_independent_hv_difference": 2.220446049250313e-16,
+    "maximum_independent_hv_difference": 0.0,
     "r2_matches_published_seed_20260720_n100": true
   },
   "text_hash_format": "SHA-256 of UTF-8 text with LF line endings. Binary input hashes use little-endian float64 bytes.",
   "source_sha256": {
-    "benchmark_lame_hv_r2.py": "15400b133c02d536036594b63e2ffe721198db6d883b2d977ad8dfa26f347074",
+    "benchmark_lame_hv_r2.py": "789b1fd857cbb425db15bd582567ddd0ea6188b068fb80d77fa780d9608cb936",
     "test_lame_hv_r2.py": "e8168a4c8948238aed9a2798d489a2d00c88630e227eb6edba14de95cc227dee",
     "benchmark_lame_3d.py": "6395c48514c6f25d7ef03e8bbdaa195da571282ae7c0afa89099d55d35d6c208",
     "benchmark_integral_r2_dtlz2.py": "084524bd5ec99a470e2049ecad5d82a6c5e309222dc6d32cc692d63acae7374c",
@@ -92,8 +92,8 @@
     "requirements-verification.txt": "08a337215f776b67925282e419ac041d975f51be8e737c7f027a35a1a5c5bede"
   },
   "output_sha256": {
-    "hv_r2_100_cpu_batches.csv": "ef8e21f090b23fb50ce60ea1d2d285eb075e5ccd15f9e7bd77442e646cddde13",
+    "hv_r2_100_cpu_batches.csv": "93bb69a444dbdfea091405643bb5ad0fe6f56f4fcdf79829d0e6a9b056cdca4d",
     "hv_r2_100_points.csv": "92fc05b594b4c32fef4d4fa312a5945551afe0e1cfce52c14f6b177a6c8839d6",
-    "hv_r2_100_summary.csv": "8411bf6a9675eb86823622e29be92eae079fed4b3a5d18c131ad416c4f371a30"
+    "hv_r2_100_summary.csv": "5f3052943efbd582b4bc7df23cc2d99de55f665ee2e2162c0c8644e7f4cc6fb1"
   }
 }

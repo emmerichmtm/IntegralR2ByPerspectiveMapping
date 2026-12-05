@@ -1,7 +1,7 @@
 """Time HV and integral R2 on three reproducible 100-point Lame fronts.
 
 Both indicators use integral_r2_tree_free.emit_boxes_3d. HV integrates ordinary
-box volume after reflection about (1.1, 1.1, 1.1). R2 uses the existing weighted
+box volume after reflection about (1, 1, 1). R2 uses the existing weighted
 reciprocal-box evaluator with ideal point (0, 0, 0). All reported timings are
 process CPU times of complete calls, including coordinate conversion and sorting.
 """
@@ -30,7 +30,7 @@ from integral_r2_tree_free import emit_boxes_3d, integral_r2_3d
 ROOT = Path(__file__).resolve().parent
 N = 100
 SEED = 20260720
-HV_REFERENCE = (1.1, 1.1, 1.1)
+HV_REFERENCE = (1.0, 1.0, 1.0)
 R2_IDEAL = (0.0, 0.0, 0.0)
 REPEATS = 7
 MIN_BATCH_SECONDS = 0.25
@@ -166,7 +166,7 @@ def run(output_dir: Path):
         "cpu_model": cpu_model(), "logical_cpu_count": os.cpu_count(), "numpy": np.__version__,
         "n_per_front": N, "seed": SEED, "front_exponents": [g for g, _ in FRONTS],
         "hv_reference": HV_REFERENCE, "r2_ideal_point": R2_IDEAL,
-        "reference_choice": "All fronts have unit axis intercepts. The common HV reference adds a 0.1 margin to every coordinate of the true nadir (1,1,1).",
+        "reference_choice": "The common HV reference is the true nadir (1,1,1) of all three unit-intercept fronts. The R2 ideal point is (0,0,0).",
         "sampling": "The first 100 sphere points from seed 20260720, with the same Lame power map as benchmark_lame_3d.py. One point set per shape, with no added axis endpoints.",
         "r2_measure": "Unnormalised coordinate simplex integral. The simplex mass is 1/2.",
         "hv_algorithm": "emit_boxes_3d on corners r-p, followed by ordinary box volumes",

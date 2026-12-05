@@ -118,7 +118,7 @@ These experiments measure finite-set approximation of the continuous fronts. The
 
 ## HV and integral R2 timings on 100-point Lame fronts
 
-`benchmark_lame_hv_r2.py` measures one 100-point sample per front with seed 20260720. These are the first 100 points of the same sampled fronts used above. All three shapes use the same underlying sphere points. Hypervolume uses the common reference point `(1.1,1.1,1.1)`, which adds a margin of 0.1 to every coordinate of the true nadir `(1,1,1)`. Integral R2 uses the ideal point `(0,0,0)` and the unnormalised coordinate simplex measure.
+`benchmark_lame_hv_r2.py` measures one 100-point sample per front with seed 20260720. These are the first 100 points of the same sampled fronts used above. All three shapes use the same underlying sphere points. Hypervolume uses the common reference point `(1,1,1)`, which is the true nadir point of all three fronts. Integral R2 uses the ideal point `(0,0,0)` and the unnormalised coordinate simplex measure.
 
 Both Python evaluators use the existing `integral_r2_tree_free.emit_boxes_3d` routine. For minimization HV, the corners are `r-p` and the emitted boxes contribute their ordinary volumes. R2 uses the unchanged reciprocal transformation and weighted box calculation in `integral_r2_tree_free.integral_r2_3d`. Complete timed calls include input conversion, reference checks, coordinate transformation, sorting, box emission, and summation. Sampling, correctness checks, warm-up, calibration, and file writing are excluded.
 
@@ -126,9 +126,9 @@ After adaptive calibration, each indicator is measured in seven equal-size batch
 
 | Front | HV | Integral R2 | Median HV CPU (ms) | Median R2 CPU (ms) |
 |---|---:|---:|---:|---:|
-| Convex | 1.30906850 | 0.01411874 | 1.221 | 3.418 |
-| Linear | 1.10387161 | 0.03337136 | 1.282 | 3.540 |
-| Concave | 0.70435221 | 0.05011130 | 1.282 | 3.540 |
+| Convex | 0.97806996 | 0.01411874 | 1.465 | 4.028 |
+| Linear | 0.77362947 | 0.03337136 | 1.526 | 4.150 |
+| Concave | 0.39263215 | 0.05011130 | 1.465 | 4.150 |
 
 Run the following commands with the pinned environment described above.
 
