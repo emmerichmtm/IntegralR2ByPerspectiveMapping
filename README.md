@@ -140,6 +140,46 @@ python benchmark_lame_hv_r2.py --output-dir reproduced/lame-hv-r2-100 --check-ag
 
 The archive contains all 300 sampled points, three result rows, 42 raw CPU batches, timing quartiles and ranges, source and output hashes, and machine and clock metadata. HV is checked by an independent direct slicing calculation. The three R2 values are checked against the previously stored samples. The checker verifies the samples, indicator values, file hashes, positive batch durations, and consistency of the reported timing medians. Timings are allowed to vary across machines and runs.
 
+## HV and integral R2 scaling from 100 to 800 points
+
+`benchmark_lame_scaling.py` extends the timing experiment to nested samples of 100, 200, 400, and 800 points per front. All sizes were measured in one new run with sampling seed 20260720. HV uses reference point `(1,1,1)`, and integral R2 uses ideal point `(0,0,0)`. The older 100-point archive above is retained. The article's Table 3 now uses the 100-point measurements from this extended run.
+
+The compute environment was 64-bit Windows 11 (build 26200) with an AMD Ryzen 7 5800H processor, 8 physical cores, 16 logical processors, and 15.86 GiB of OS-visible physical memory. The run used CPython 3.12.2 and NumPy 2.3.5. Both indicator routines are single-threaded. SciPy 1.16.3, mpmath 1.3.0, and Shapely 2.1.2 are also pinned in the reproduction environment. Matplotlib 3.10.7 creates the plots after timing. Complete package pins are in `requirements-lame-scaling.txt`.
+
+The timing scope and seven-batch procedure are the same as above. Each retained batch lasts at least 0.25 process CPU seconds. The 12 front-size cases are shuffled with order seed 20261205, and the indicator measured first alternates between cases. Error bars show the interquartile range across timing batches for each fixed point set. They do not measure variation across independently sampled fronts.
+
+| Front | Points | HV CPU (ms) | R2 CPU (ms) |
+|---|---:|---:|---:|
+| Convex | 100 | 1.343 | 3.418 |
+| Convex | 200 | 2.930 | 7.080 |
+| Convex | 400 | 6.836 | 16.602 |
+| Convex | 800 | 13.184 | 33.203 |
+| Linear | 100 | 1.404 | 3.906 |
+| Linear | 200 | 2.563 | 7.324 |
+| Linear | 400 | 6.104 | 15.137 |
+| Linear | 800 | 13.184 | 31.250 |
+| Concave | 100 | 1.343 | 3.662 |
+| Concave | 200 | 2.563 | 7.080 |
+| Concave | 400 | 5.859 | 15.137 |
+| Concave | 800 | 12.695 | 31.250 |
+
+![HV and integral R2 CPU scaling](reproducibility/lame-scaling-20261205/lame-hv-r2-scaling.png)
+
+The dashed guide is proportional to `n log2(n)` and is anchored to the HV median at 100 points in each panel. Ordinary least-squares fits of log median time against log point count give HV slopes of 1.111, 1.095, and 1.092 for convex, linear, and concave fronts. The corresponding R2 slopes are 1.107, 1.005, and 1.038. Increasing the sample size eightfold multiplies the measured HV time by 9.39 to 9.82 and the R2 time by 8.00 to 9.71. The growth is close to linear over this measured range and is compatible with the `O(n log n)` upper bound. These four sizes and one nested sample per shape do not establish an asymptotic rate.
+
+Run the following commands in the pinned Python 3.12.2 environment. On Windows, use the corresponding `.venv\Scripts\python.exe` path if the environment is not activated.
+
+```bash
+python -m pip install -r requirements-lame-scaling.txt
+python -m unittest -v test_lame_hv_r2 test_lame_3d test_restored_evaluators test_perspective_timing
+python benchmark_lame_scaling.py --output-dir reproduced/lame-scaling --check-against reproducibility/lame-scaling-20261205
+python plot_lame_scaling.py --data-dir reproducibility/lame-scaling-20261205 --output-stem reproduced/lame-scaling/lame-hv-r2-scaling
+```
+
+The last command redraws the published figure from the stored measurements. Use `--data-dir reproduced/lame-scaling` to plot a new run instead. PDF, PNG, and SVG versions are produced without additional timing calls.
+
+The archive contains 2400 sampled points, 12 pairs of indicator values, 168 raw CPU batches, timing quartiles and ranges, six fitted slopes and doubling-ratio records, input and source hashes, and machine and clock metadata. Each size takes the first `n` stored points from its front. All 12 HV values agree with independent direct slicing. The six R2 values at 100 and 200 points match the earlier experiment, and the nested indicator values are monotone. The checker recomputes all values and verifies the samples, hashes, raw durations, quartiles, and fitted slopes. Reproduction checks compare values and samples while allowing CPU timings and slopes to vary across runs.
+
 ## Assistance disclosure
 
 OpenAI Codex (Astra Max) assisted with the CPU timing correction, timing statistics, and reproduction checks for this revision. OpenAI Codex also assisted with the Lame front benchmark code, reference calculations, and verification. The author remains responsible for the code and results.
