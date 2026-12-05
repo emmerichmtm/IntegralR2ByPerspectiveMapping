@@ -112,7 +112,7 @@ python -m unittest -v test_lame_3d test_restored_evaluators test_perspective_tim
 python benchmark_lame_3d.py --output-dir reproduced/lame-3d --check-against reproducibility/lame-3d-20261205
 ```
 
-The reference run is stored under `reproducibility/lame-3d-20261205`. It contains the 450 individual trial rows, 15 summary rows with means and sample standard deviations, three continuous references with quadrature diagnostics, and five comparisons for the published DTLZ2 rows. The metadata records the sampling law, all seeds, input hashes, source hashes, dependency versions, and output hashes. Every observed gap is positive, and each nested sequence is nonincreasing in R2. The checker compares 473 scientific rows with relative tolerance `1e-10` and absolute tolerance `1e-12`.
+The reference run is stored under `reproducibility/lame-3d-20261205`. It contains the 450 individual trial rows, 15 summary rows with means and sample standard deviations, three continuous references with quadrature diagnostics, and five comparisons for the published DTLZ2 rows. The metadata records the sampling law, all seeds, input hashes, source hashes, dependency versions, and output hashes. Text-file hashes use UTF-8 with LF line endings so Git checkout settings do not change them. Every observed gap is positive, and each nested sequence is nonincreasing in R2. The checker verifies the source and output hashes and compares 473 scientific rows with relative tolerance `1e-10` and absolute tolerance `1e-12`.
 
 These experiments measure finite-set approximation of the continuous fronts. The results depend on both front geometry and the stated sampling distribution. The existing CPU timing measurements are retained unchanged.
 

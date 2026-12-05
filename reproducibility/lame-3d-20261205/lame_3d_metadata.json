@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-05T16:31:22.879733+00:00",
+  "created_utc": "2026-12-05T16:44:38.898082+00:00",
   "python": "3.12.2",
   "platform": "Windows-11-10.0.26200-SP0",
   "numpy": "2.3.5",
@@ -227,21 +227,22 @@
   "reference_uncertainty_note": "4e-13 is a conservative numerical estimate informed by quadrature error indicators and method agreement. It is not a certified bound.",
   "sector_formula": "6 integral_0^1 integral_0^1 u^2*v/((1+u+u*v)^4*(1+v^gamma+(u*v)^gamma)^(1/gamma)) dv du",
   "gamma_half_substitution": "u=s^2,v=t^2, giving numerator 24*s^5*t^3 and denominator (1+s^2+s^2*t^2)^4*(1+t+s*t)^2",
+  "text_hash_format": "SHA-256 of UTF-8 text with LF line endings. Binary input hashes use little-endian float64 bytes.",
   "source_sha256": {
-    "benchmark_lame_3d.py": "86494b482775d9ca8ce811b3ecb238fcafbf57ab5578d200a675024246dfe3c6",
+    "benchmark_lame_3d.py": "6395c48514c6f25d7ef03e8bbdaa195da571282ae7c0afa89099d55d35d6c208",
     "benchmark_integral_r2_dtlz2.py": "084524bd5ec99a470e2049ecad5d82a6c5e309222dc6d32cc692d63acae7374c",
     "integral_r2_tree_free.py": "7ccdeccf6e73a29c240462d60888c5c263fd125253bbdd908094884d52796004",
     "integral_r2_perspective.py": "4c3a5ac468a523c8fd2290c9ece1638dd3f917b7e4eede2c4eb707cc463a2e08",
     "requirements-verification.txt": "08a337215f776b67925282e419ac041d975f51be8e737c7f027a35a1a5c5bede",
     "requirements-lame.txt": "6b73bf3eb6e217f167aab618d01b320307bf76f4790d111f94c2e7487a632b2f",
     "test_lame_3d.py": "ea33109704a08869c45ea8ed994c6dcb51a0d100842b807d6675a62f27165080",
-    "integral_r2_3d_dtlz2_cpu_v20260717_045005.csv": "71d162e25f262b35a042d545ba3998213f2c0c40c8f4c7dce595c39811605368"
+    "integral_r2_3d_dtlz2_cpu_v20260717_045005.csv": "a9ddfb2b18bf7d4007a3fd3e63e7c96ac634cff44e9675da5795023ba6ac37dd"
   },
   "output_sha256": {
-    "dtlz2_3d_published_gaps.csv": "162e0515a95e102c411da3b068971a214fa24c64f12fdb00a828e8409b855375",
-    "lame_3d_references.csv": "67a29bf21e19986c528a5f986a56c3f481540feec7d869f4df18127acbaf572f",
-    "lame_3d_summary.csv": "82f1437bfc79543ce0944c8dd2158ec745b9a8672e263342ccf09a4a1bead49c",
-    "lame_3d_trials.csv": "781795a74a1454eb48a548ffebd9fcf9e11495a7dd53ea8480c6b58d1d6992c5"
+    "dtlz2_3d_published_gaps.csv": "f030e33b00b2ad846fc0c85d8aafe56508afa67881729b8b47fec2de35369041",
+    "lame_3d_references.csv": "c74caf3c0ef3c9a3f4effca7d3a59240a10ad3d9fa433d582bef284f60ffe96e",
+    "lame_3d_summary.csv": "219bdfe973133b0b71c7cd752de7f1405e4861f40cfb052382522d5ffd335a95",
+    "lame_3d_trials.csv": "5d3a5a16a4f4f32b305b287645479a3f2ed63bb70da11f43606bd168a9d037dd"
   },
   "checks": {
     "all_450_trial_gaps_positive": true,

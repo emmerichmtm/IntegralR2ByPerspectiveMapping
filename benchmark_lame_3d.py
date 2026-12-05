@@ -134,13 +134,14 @@ def compute_references():
 
 def write_csv(path: Path, rows):
     with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
 
 def hash_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """Hash UTF-8 text with normalized LF endings across Git checkout settings."""
+    return hashlib.sha256(path.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
 
 
 def run(output_dir: Path):
@@ -224,18 +225,25 @@ def run(output_dir: Path):
         "reference_uncertainty_note": "4e-13 is a conservative numerical estimate informed by quadrature error indicators and method agreement. It is not a certified bound.",
         "sector_formula": "6 integral_0^1 integral_0^1 u^2*v/((1+u+u*v)^4*(1+v^gamma+(u*v)^gamma)^(1/gamma)) dv du",
         "gamma_half_substitution": "u=s^2,v=t^2, giving numerator 24*s^5*t^3 and denominator (1+s^2+s^2*t^2)^4*(1+t+s*t)^2",
+        "text_hash_format": "SHA-256 of UTF-8 text with LF line endings. Binary input hashes use little-endian float64 bytes.",
         "source_sha256": {name: hash_file(ROOT/name) for name in sources},
         "output_sha256": {p.name: hash_file(p) for p in sorted(output_dir.glob("*.csv"))},
         "checks": {"all_450_trial_gaps_positive": True, "all_nested_prefixes_monotone": True,
                    "front_equation_checked": True, "five_historical_dtlz2_values_reproduced": True},
     }
-    (output_dir / "lame_3d_metadata.json").write_text(json.dumps(metadata, indent=2)+"\n", encoding="utf-8")
+    (output_dir / "lame_3d_metadata.json").write_text(json.dumps(metadata, indent=2)+"\n", encoding="utf-8", newline="\n")
     print(f"Wrote {len(trials)} trial rows and {len(summary)} summary rows to {output_dir}", flush=True)
     return summary
 
 
 def check_results(actual_dir: Path, expected_dir: Path):
     """Compare scientific columns while allowing environment and timestamp changes."""
+    for directory in (actual_dir, expected_dir):
+        metadata = json.loads((directory / "lame_3d_metadata.json").read_text(encoding="utf-8"))
+        for filename, digest in metadata["source_sha256"].items():
+            assert hash_file(ROOT/filename) == digest, (directory, "source hash", filename)
+        for filename, digest in metadata["output_sha256"].items():
+            assert hash_file(directory/filename) == digest, (directory, "output hash", filename)
     count = 0
     for filename in ("lame_3d_references.csv", "lame_3d_trials.csv", "lame_3d_summary.csv", "dtlz2_3d_published_gaps.csv"):
         with (actual_dir/filename).open(newline="") as handle:
