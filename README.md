@@ -180,6 +180,54 @@ The last command redraws the published figure from the stored measurements. Use 
 
 The archive contains 2400 sampled points, 12 pairs of indicator values, 168 raw CPU batches, timing quartiles and ranges, six fitted slopes and doubling-ratio records, input and source hashes, and machine and clock metadata. Each size takes the first `n` stored points from its front. All 12 HV values agree with independent direct slicing. The six R2 values at 100 and 200 points match the earlier experiment, and the nested indicator values are monotone. The checker recomputes all values and verifies the samples, hashes, raw durations, quartiles, and fitted slopes. Reproduction checks compare values and samples while allowing CPU timings and slopes to vary across runs.
 
+## Four-dimensional Lame supersphere timings with the CCCG 2012 sweep
+
+`benchmark_lame_4d_scaling.py` extends the timing comparison to four dimensions using the same Lame construction of Emmerich and Deutz (2007). The fronts satisfy `sum_i p_i^gamma = 1`, with four nonnegative coordinates and gamma 1/2, 1, and 2 for the convex, linear, and concave cases. HV uses reference `(1,1,1,1)`. Integral R2 uses ideal point `(0,0,0,0)` and the unnormalised coordinate simplex measure of mass 1/6. These integral values are not normalized simplex averages.
+
+The implementation uses a new Python signed-box adaptation of Algorithms 1 to 4 of [Guerreiro, Fonseca, and Emmerich, CCCG 2012](https://2012.cccg.ca/papers/paper70.pdf). Both timed indicators share this `O(n^2)` contribution sweep. The [algorithm note](HV4D_2012_SIGNED_BOXES.md) explains the signed indicator identity, the weighted adaptation, and the time and space bounds. The R2 wrapper requires finite strictly positive losses with finite reciprocals. The original nested four-dimensional evaluator and its historical results remain available.
+
+For seed 20260721, 800 four-dimensional standard normal vectors are made nonnegative and normalized to the unit sphere. The power map `p_i = v_i^(2/gamma)` gives each front. All three shapes share the underlying sphere sample. The four sizes are nested prefixes of 100, 200, 400, and 800 points. No axis endpoints are added. This samples the sphere uniformly in surface area and uses the stated power-map distribution on the other fronts.
+
+The experiment times complete indicator calls, including input conversion, reference checks, coordinate transformation, sorting, box emission, and summation. Sampling, correctness checks, warm-up, calibration, file writes, and plotting are outside the timed interval. Each reported time is the median of seven equal-size batches, with every retained batch lasting at least 0.25 process CPU seconds. The 12 front-size cases are shuffled with order seed 20261205, and the first indicator alternates between cases. Error bars show the interquartile range across timing batches for a fixed point set.
+
+The recorded environment is CPython 3.12.2 on 64-bit Windows 11, build 26200, with an AMD Ryzen 7 5800H processor, 8 physical cores, 16 logical processors, and 15.86 GiB of physical memory visible to the operating system. The indicator routines are single-threaded. NumPy is version 2.3.5. The common verification environment also contains SciPy 1.16.3, mpmath 1.3.0, and Shapely 2.1.2. Matplotlib 3.10.7 creates the plots after timing. The clock is `time.process_time_ns`, backed by `GetProcessTimes()`. Its reported resolution is recorded separately from the retained batch durations. The pinned requirements include the complete plotting dependencies.
+
+| Front | Points | HV | Integral R2 | HV CPU (ms) | R2 CPU (ms) |
+|---|---:|---:|---:|---:|---:|
+| Convex | 100 | 0.99692559 | 0.00240340 | 8.301 | 27.344 |
+| Convex | 200 | 0.99791533 | 0.00221684 | 25.391 | 68.359 |
+| Convex | 400 | 0.99855788 | 0.00202460 | 93.750 | 171.875 |
+| Convex | 800 | 0.99896178 | 0.00183288 | 250.000 | 453.125 |
+| Linear | 100 | 0.88974833 | 0.00626494 | 9.766 | 27.344 |
+| Linear | 200 | 0.91021546 | 0.00590948 | 25.391 | 68.359 |
+| Linear | 400 | 0.92509786 | 0.00567244 | 82.031 | 171.875 |
+| Linear | 800 | 0.93464420 | 0.00548764 | 234.375 | 453.125 |
+| Concave | 100 | 0.47767422 | 0.01168659 | 8.545 | 27.344 |
+| Concave | 200 | 0.52604058 | 0.01017970 | 26.367 | 70.312 |
+| Concave | 400 | 0.56980044 | 0.00948653 | 78.125 | 171.875 |
+| Concave | 800 | 0.59832554 | 0.00906082 | 234.375 | 390.625 |
+
+![Four-dimensional HV and integral R2 CPU scaling](reproducibility/lame-4d-scaling-20261205/lame-4d-hv-r2-scaling.png)
+
+The dashed quadratic guide is anchored to the HV median at 100 points in each panel. Least-squares slopes of log median time against log point count are 1.662, 1.545, and 1.590 for HV on the convex, linear, and concave fronts. The corresponding R2 slopes are 1.348, 1.348, and 1.280. Increasing the sample size eightfold multiplies the measured HV time by 24.00 to 30.12 and the R2 time by 14.29 to 16.57. Growth is below quadratic over these four sizes. One nested sample per shape and this finite range do not establish an asymptotic rate. These measurements describe the two Python implementations on this machine and do not compare them with optimized compiled HV libraries.
+
+Run the following commands with the pinned Python 3.12.2 environment. On Windows, use the corresponding `.venv\Scripts\python.exe` path if the environment is not activated.
+
+```bash
+python -m pip install -r requirements-lame-scaling.txt
+python -m unittest -v test_hv4d_2012 test_lame_4d test_lame_hv_r2 test_lame_3d test_restored_evaluators test_perspective_timing
+python benchmark_lame_4d_scaling.py --output-dir reproduced/lame-4d-scaling --check-against reproducibility/lame-4d-scaling-20261205
+python plot_lame_4d_scaling.py --data-dir reproducibility/lame-4d-scaling-20261205 --output-stem reproduced/lame-4d-scaling/lame-4d-hv-r2-scaling
+```
+
+The last command redraws the published figure from the stored measurements. Use `--data-dir reproduced/lame-4d-scaling` to plot a new run instead. To recompute the recorded values and validate the stored timing statistics without rerunning the timing experiment, use the following command.
+
+```bash
+python benchmark_lame_4d_scaling.py --output-dir reproducibility/lame-4d-scaling-20261205 --validate-only --recompute-values
+```
+
+The archive contains 2400 sampled four-dimensional points, 12 pairs of indicator values, 168 raw CPU batches, timing quartiles and ranges, six fitted slopes and doubling-ratio records, input and source hashes, and the machine and clock metadata. Each size takes the first `n` stored points from its front. All 12 HV values agree with an independent coordinate-grid sweep within `1.2e-16`. All 12 R2 values agree with the separate nested evaluator within `1.4e-17`. The concave R2 values at 100 and 200 points also reproduce the historical DTLZ2 values. The checks verify the samples, source and output hashes, positive batch durations, quartiles, fitted slopes, and monotonic indicator values. Numerical reproduction tolerances are relative `1e-10` and absolute `1e-12`. CPU timings and slopes are allowed to vary across runs.
+
 ## Assistance disclosure
 
 OpenAI Codex (Astra Max) assisted with the CPU timing correction, timing statistics, and reproduction checks for this revision. OpenAI Codex also assisted with the Lame front benchmark code, reference calculations, and verification. The author remains responsible for the code and results.

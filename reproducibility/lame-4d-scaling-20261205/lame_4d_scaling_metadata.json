@@ -1,0 +1,254 @@
+{
+  "created_utc": "2026-12-05T17:38:50.320689+00:00",
+  "python": "3.12.2",
+  "python_implementation": "CPython",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "cpu_model": "AMD Ryzen 7 5800H with Radeon Graphics",
+  "logical_cpu_count": 16,
+  "indicator_threads": 1,
+  "hardware_details": {
+    "physical_memory_bytes": 17024741376,
+    "physical_cpu_cores": 8,
+    "logical_cpu_count": 16
+  },
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0",
+    "shapely": "2.1.2",
+    "matplotlib": "3.10.7"
+  },
+  "dimensions": 4,
+  "sizes": [
+    100,
+    200,
+    400,
+    800
+  ],
+  "sampling_seed": 20260721,
+  "front_exponents": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "hv_reference": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "r2_ideal_point": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "sampling": "Nested prefixes of 800 sphere points from seed 20260721, with the Lame power map. All shapes share sphere points. No axis endpoints are added. The points CSV stores 800 points per shape once.",
+  "r2_measure": "Unnormalised coordinate simplex integral with mass 1/6.",
+  "timing_scope": "Complete Python indicator calls include input conversion, reference checks, coordinate transformation, sorting, box emission, and summation. Sampling, independent verification, warm-up, calibration, file writes, and plotting are excluded.",
+  "timing_statistic": "Median per-call process CPU time across seven equal-size batches per fixed point set and indicator. Every retained batch takes at least 0.25 CPU seconds. Quartiles describe batch variation, not uncertainty over independently sampled fronts.",
+  "repeats": 7,
+  "minimum_batch_seconds": 0.25,
+  "measurement_order_seed": 20261205,
+  "measurement_order": [
+    {
+      "front": "linear",
+      "n": 100,
+      "indicators": [
+        "hv",
+        "r2"
+      ]
+    },
+    {
+      "front": "convex",
+      "n": 400,
+      "indicators": [
+        "r2",
+        "hv"
+      ]
+    },
+    {
+      "front": "linear",
+      "n": 800,
+      "indicators": [
+        "hv",
+        "r2"
+      ]
+    },
+    {
+      "front": "convex",
+      "n": 200,
+      "indicators": [
+        "r2",
+        "hv"
+      ]
+    },
+    {
+      "front": "concave",
+      "n": 400,
+      "indicators": [
+        "hv",
+        "r2"
+      ]
+    },
+    {
+      "front": "convex",
+      "n": 800,
+      "indicators": [
+        "r2",
+        "hv"
+      ]
+    },
+    {
+      "front": "linear",
+      "n": 200,
+      "indicators": [
+        "hv",
+        "r2"
+      ]
+    },
+    {
+      "front": "concave",
+      "n": 100,
+      "indicators": [
+        "r2",
+        "hv"
+      ]
+    },
+    {
+      "front": "concave",
+      "n": 800,
+      "indicators": [
+        "hv",
+        "r2"
+      ]
+    },
+    {
+      "front": "concave",
+      "n": 200,
+      "indicators": [
+        "r2",
+        "hv"
+      ]
+    },
+    {
+      "front": "linear",
+      "n": 400,
+      "indicators": [
+        "hv",
+        "r2"
+      ]
+    },
+    {
+      "front": "convex",
+      "n": 100,
+      "indicators": [
+        "r2",
+        "hv"
+      ]
+    }
+  ],
+  "clock": {
+    "function": "time.process_time_ns",
+    "implementation": "GetProcessTimes()",
+    "reported_resolution_seconds": 1e-07,
+    "monotonic": true
+  },
+  "scaling_fit": "Ordinary least squares of log median CPU milliseconds on log n across n=100,200,400,800. Slopes describe this finite range, not an asymptotic complexity estimate.",
+  "algorithm": "New Python signed-box adaptation of Algorithms 1--4 of Guerreiro, Fonseca, and Emmerich, CCCG 2012. Both HV and R2 use the same O(n^2) signed contribution sweep. The R2 input domain here is strictly positive finite losses with finite reciprocals.",
+  "algorithm_source": "https://2012.cccg.ca/papers/paper70.pdf",
+  "scope_limit": "One nested sample per shape on the recorded machine, using the two Python repository implementations. This is not a comparison with optimized compiled HV libraries.",
+  "checks": {
+    "maximum_independent_hv_difference": 1.1102230246251565e-16,
+    "maximum_nested_r2_difference": 1.3877787807814457e-17,
+    "two_concave_r2_values_match_previous_n100_n200": true,
+    "nested_indicator_values_monotone": true
+  },
+  "input_hashes": [
+    {
+      "front": "convex",
+      "n": 100,
+      "float64_le_sha256": "23764211b8833a101264d2df79f77afa6439401efd22d976eabc520f2fce381a"
+    },
+    {
+      "front": "convex",
+      "n": 200,
+      "float64_le_sha256": "af18cdbdd16ab7191c57e94ceed4195948dbf4d5c5d643cbfca176602b9e691b"
+    },
+    {
+      "front": "convex",
+      "n": 400,
+      "float64_le_sha256": "f5a2e2079170dae574a4f11b5ed604b3aca63ead4568a7b67b71ad7141e7a9a7"
+    },
+    {
+      "front": "convex",
+      "n": 800,
+      "float64_le_sha256": "db307d6bb1825ef89170574ad62f1d751cfa6502add530d25181cf5489d615c2"
+    },
+    {
+      "front": "linear",
+      "n": 100,
+      "float64_le_sha256": "bab5cb57a2578e229c9a894d16fd14925eab3d562863926d255a91406f4b1ac6"
+    },
+    {
+      "front": "linear",
+      "n": 200,
+      "float64_le_sha256": "40290afa1ef863463d058f0c4aece78f01a3663b964a17e0e0ba6722e93c7b4f"
+    },
+    {
+      "front": "linear",
+      "n": 400,
+      "float64_le_sha256": "5de8d86921dd4d46aaa4f7c253f62e595795e0990c7558ea3839aa3f11a758da"
+    },
+    {
+      "front": "linear",
+      "n": 800,
+      "float64_le_sha256": "9f7423061cad322e8b1932c4bbeaf9eb76f09f71ddf8ff664f8aef18ac1be7f3"
+    },
+    {
+      "front": "concave",
+      "n": 100,
+      "float64_le_sha256": "659d18f406c13f88ef81e109217f9ec6b60709a9aae16aa2ddf1def9c45fbd21"
+    },
+    {
+      "front": "concave",
+      "n": 200,
+      "float64_le_sha256": "a7620d242bc05f1b6e16fb11ab97e450ffa3e0d44c80aee1354a3d2756fe4c90"
+    },
+    {
+      "front": "concave",
+      "n": 400,
+      "float64_le_sha256": "4695d03ec77bf71a1eb20ab87d0bba249d56812d32bc5be45549685ab0c6eea4"
+    },
+    {
+      "front": "concave",
+      "n": 800,
+      "float64_le_sha256": "f3e8adae19c13873db1e31b3568023397aa312359ccc8eb782e28a2a950f3208"
+    }
+  ],
+  "text_hash_format": "SHA-256 of UTF-8 text with LF line endings. Input hashes use little-endian float64 bytes.",
+  "source_sha256": {
+    "benchmark_lame_4d_scaling.py": "f8a7433c9ff9c1cd7e42c5969c4a51d654190acbe618c0dfdc481e8a7e1d82f3",
+    "plot_lame_4d_scaling.py": "65ed566b62f7ed64e86fa259cfb1348698da5221b126f78c027cbe41ea30d03e",
+    "integral_r2_hv4d_2012.py": "7749e021e5735e48f84110f3efa363caea9e95f2a67c302fbdace3c2d57f617a",
+    "test_hv4d_2012.py": "435fe1e72698dd62de8be935f60014a43a9b309c9b68ebb357aa6a60702a27f7",
+    "test_lame_4d.py": "f1a41263ef1c5fbeb0f2431dc495234d4fe313c9a2db7bd7d4baae5721bbda17",
+    "benchmark_lame_scaling.py": "5f3b5d3e83bce44e98f467b6c233244f2efc500f8e46d9f85680e1b355720901",
+    "benchmark_lame_hv_r2.py": "789b1fd857cbb425db15bd582567ddd0ea6188b068fb80d77fa780d9608cb936",
+    "benchmark_lame_3d.py": "6395c48514c6f25d7ef03e8bbdaa195da571282ae7c0afa89099d55d35d6c208",
+    "benchmark_integral_r2_dtlz2.py": "084524bd5ec99a470e2049ecad5d82a6c5e309222dc6d32cc692d63acae7374c",
+    "integral_r2_tree_free_4d.py": "a9cf697dbdc0548c8af5b538f13594aae8a1e5d24eded6d57b6776292cf5c57f",
+    "integral_r2_perspective.py": "4c3a5ac468a523c8fd2290c9ece1638dd3f917b7e4eede2c4eb707cc463a2e08",
+    "requirements-lame-scaling.txt": "090ed32d84a09883264516d74935cb3d7de4cd73720d1cc978ab0b33bdc60b46",
+    "requirements-lame.txt": "6b73bf3eb6e217f167aab618d01b320307bf76f4790d111f94c2e7487a632b2f",
+    "requirements-verification.txt": "08a337215f776b67925282e419ac041d975f51be8e737c7f027a35a1a5c5bede",
+    "integral_r2_4d_dtlz2_cpu_v20260717_045005.csv": "99f1e5874ca6a694034e2a2a70286c8394c09ce4310372e63c1cc5a820b699b9"
+  },
+  "output_sha256": {
+    "lame_4d_scaling_cpu_batches.csv": "b90c7b394101f672a321a41e885b649d0914946c148be41e6616636610e038b7",
+    "lame_4d_scaling_fits.csv": "089f59e860debcd1d3c0f16b7a842057ff612b1e14e94130b5ec5166a33b946f",
+    "lame_4d_scaling_points.csv": "be6001ca952ac40cc30156fe5569b122bd4ea43c814b9be3164c0c7cd584639c",
+    "lame_4d_scaling_summary.csv": "29c179e43bc9f1f24ffd8b5f91bb1d0db78fad75a2e2ecb45912c7f152eda4d9"
+  }
+}

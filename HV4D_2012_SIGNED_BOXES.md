@@ -1,0 +1,21 @@
+# The CCCG 2012 sweep and signed box integration
+
+`integral_r2_hv4d_2012.py` is a new Python implementation based on Algorithms 1 to 4 of A. P. Guerreiro, C. M. Fonseca, and M. T. M. Emmerich, [A Fast Dimension-Sweep Algorithm for the Hypervolume Indicator in Four Dimensions, CCCG 2012](https://2012.cccg.ca/papers/paper70.pdf). It adapts the published contribution sweep to emit signed four-dimensional boxes. It does not use the authors' original C implementation.
+
+For minimization, the outer sweep processes points in ascending order of their fourth coordinate. Two lists maintain the current nondominated three-dimensional projections, ordered by their second and third coordinates. Before inserting a projection, the sweep removes projections that it dominates. Each removed projection contributes the negative of its exclusive three-dimensional region against the remaining projections. The new projection contributes its positive exclusive region. Algorithms 2 to 4 provide disjoint boxes for each individual exclusive region.
+
+For an update at fourth coordinate `t`, every emitted three-dimensional box `B` is extended to `B x [t,r4]`, retaining its update sign. The boxes from different updates may overlap. This is a signed cover, not a positive disjoint decomposition.
+
+Let `S_j` be the union of the active three-dimensional boxes after elementary update `j`, and let `t_j` be its fourth coordinate. The signed exclusive boxes represent the indicator difference `1_(S_j) - 1_(S_(j-1))`. At any fixed fourth coordinate `w`, summing the differences for all `t_j <= w` telescopes to the indicator of the current cross-section. Consequently, almost everywhere,
+
+```text
+1_(U4)(x,w) = sum_j epsilon_j 1_(B_j)(x) 1_[t_j,r4](w).
+```
+
+Ordinary box volumes therefore give HV by signed summation. Reflecting the finite reciprocal corners into minimization coordinates gives the same identity for the anchored reciprocal union. For integral R2, subtract the anchor box from every emitted box and apply the existing perspective-weighted `mu4` integral, preserving the signs. The absolute integral is the singleton-anchor value minus this signed improvement integral. The anchor subtraction keeps every integrated piece away from the singular origin. The identity follows from indicators, so it remains valid for the nonuniform perspective density.
+
+Each input point is inserted at most once and removed at most once. There are at most `2n` exclusive-contribution calls. Each call scans two sorted active lists and creates or closes `O(n)` boxes. The temporary box sequence is a deque, and each end operation is charged to a created box or a scanned point. Maintaining the sorted Python lists costs `O(n)` per insertion or removal. Total work is `O(n^2)`, with `O(n)` working memory when the emitted boxes are consumed immediately. Collecting all emitted boxes would require `O(n^2)` space. In four dimensions, weighted integration uses at most four anchor-subtraction pieces and 16 corner terms per piece, so it adds constant work per emitted box.
+
+This implementation accepts finite HV inputs weakly better than a finite reference point. It handles ties, duplicate points, dominated points, and points on the reference boundary. The R2 wrapper requires finite, strictly positive losses with finite reciprocals. The existing nested evaluator in `integral_r2_tree_free_4d.py` remains the reference implementation for zero losses. The mathematical reduction is exact in real arithmetic. The supplied numerical implementation uses binary64 arithmetic and compensated summation, so it does not claim exact rational output or certified rounding error.
+
+The tests compare HV with direct inclusion-exclusion on integer sets and check the signed indicator identity on every cell of a finite grid. They also compare R2 with the separate nested evaluator, including coordinate permutations, homogeneity, and a known singleton value. The benchmark checks all 12 recorded HV values against an independent coordinate-grid sweep and all 12 R2 values against the nested evaluator before timing. These checks cover the sampled cases and specified regression cases. They are not a general numerical stability guarantee.
