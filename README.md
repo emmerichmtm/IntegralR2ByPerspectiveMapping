@@ -116,6 +116,30 @@ The reference run is stored under `reproducibility/lame-3d-20261205`. It contain
 
 These experiments measure finite-set approximation of the continuous fronts. The results depend on both front geometry and the stated sampling distribution. The existing CPU timing measurements are retained unchanged.
 
+## HV and integral R2 timings on 100-point Lame fronts
+
+`benchmark_lame_hv_r2.py` measures one 100-point sample per front with seed 20260720. These are the first 100 points of the same sampled fronts used above. All three shapes use the same underlying sphere points. Hypervolume uses the common reference point `(1.1,1.1,1.1)`, which adds a margin of 0.1 to every coordinate of the true nadir `(1,1,1)`. Integral R2 uses the ideal point `(0,0,0)` and the unnormalised coordinate simplex measure.
+
+Both Python evaluators use the existing `integral_r2_tree_free.emit_boxes_3d` routine. For minimization HV, the corners are `r-p` and the emitted boxes contribute their ordinary volumes. R2 uses the unchanged reciprocal transformation and weighted box calculation in `integral_r2_tree_free.integral_r2_3d`. Complete timed calls include input conversion, reference checks, coordinate transformation, sorting, box emission, and summation. Sampling, correctness checks, warm-up, calibration, and file writing are excluded.
+
+After adaptive calibration, each indicator is measured in seven equal-size batches, with every retained batch lasting at least 0.25 process CPU seconds. The table reports the median per-call time. The stored run used CPython 3.12.2 and NumPy 2.3.5 on Windows 11 with an AMD Ryzen 7 5800H processor. Both indicator routines are single-threaded. These results describe the two repository implementations on this machine.
+
+| Front | HV | Integral R2 | Median HV CPU (ms) | Median R2 CPU (ms) |
+|---|---:|---:|---:|---:|
+| Convex | 1.30906850 | 0.01411874 | 1.221 | 3.418 |
+| Linear | 1.10387161 | 0.03337136 | 1.282 | 3.540 |
+| Concave | 0.70435221 | 0.05011130 | 1.282 | 3.540 |
+
+Run the following commands with the pinned environment described above.
+
+```bash
+python -m pip install -r requirements-lame.txt
+python -m unittest -v test_lame_hv_r2 test_lame_3d test_restored_evaluators test_perspective_timing
+python benchmark_lame_hv_r2.py --output-dir reproduced/lame-hv-r2-100 --check-against reproducibility/lame-hv-r2-100-20261205
+```
+
+The archive contains all 300 sampled points, three result rows, 42 raw CPU batches, timing quartiles and ranges, source and output hashes, and machine and clock metadata. HV is checked by an independent direct slicing calculation. The three R2 values are checked against the previously stored samples. The checker verifies the samples, indicator values, file hashes, positive batch durations, and consistency of the reported timing medians. Timings are allowed to vary across machines and runs.
+
 ## Assistance disclosure
 
 OpenAI Codex (Astra Max) assisted with the CPU timing correction, timing statistics, and reproduction checks for this revision. OpenAI Codex also assisted with the Lame front benchmark code, reference calculations, and verification. The author remains responsible for the code and results.
