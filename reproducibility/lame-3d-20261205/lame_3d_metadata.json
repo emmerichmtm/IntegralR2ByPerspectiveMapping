@@ -1,0 +1,252 @@
+{
+  "created_utc": "2026-12-05T16:31:22.879733+00:00",
+  "python": "3.12.2",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "mpmath": "1.3.0",
+  "source_doi": "10.1007/978-3-540-70928-2_68",
+  "front": "F_gamma = {p >= 0: sum_i p_i**gamma = 1}, with three objectives",
+  "shape_convention": "gamma 1/2 is convex, gamma 1 is linear, gamma 2 is concave for minimization",
+  "ideal_point": [
+    0,
+    0,
+    0
+  ],
+  "axis_intercepts": [
+    1,
+    1,
+    1
+  ],
+  "measure": "unnormalised coordinate measure dw1 dw2 on Delta_2, total mass 1/2",
+  "normalized_average_multiplier": 2,
+  "sampling": "v=abs(Z)/norm(Z), Z~N(0,I_3), p_i=v_i**(2/gamma). No axis endpoints are added.",
+  "surface_uniformity": "Uniform surface area only for gamma=2. The other fronts use the stated power-map pushforward.",
+  "rng": "numpy.random.default_rng (PCG64)",
+  "seeds": [
+    20260720,
+    20260721,
+    20260722,
+    20260723,
+    20260724,
+    20260725,
+    20260726,
+    20260727,
+    20260728,
+    20260729,
+    20260730,
+    20260731,
+    20260732,
+    20260733,
+    20260734,
+    20260735,
+    20260736,
+    20260737,
+    20260738,
+    20260739,
+    20260740,
+    20260741,
+    20260742,
+    20260743,
+    20260744,
+    20260745,
+    20260746,
+    20260747,
+    20260748,
+    20260749
+  ],
+  "sizes": [
+    20,
+    50,
+    100,
+    200,
+    500
+  ],
+  "coupling": "Each replicate uses nested prefixes. The same sphere sample is used across all three exponents.",
+  "input_hashes": [
+    {
+      "seed": 20260720,
+      "sphere_float64_le_sha256": "dca419c37572fec227f8a142b6541bedf8926a1017c613199d0fbe0d69c6b1a6"
+    },
+    {
+      "seed": 20260721,
+      "sphere_float64_le_sha256": "654c2b5eeff978c74abeabbf82d0819688780131706dbd2ce0d6ed42a6faa85f"
+    },
+    {
+      "seed": 20260722,
+      "sphere_float64_le_sha256": "d63bef8cb6f3ea7352ecb32058c95de3ef0314211c7ce6a48b4ae9a251234114"
+    },
+    {
+      "seed": 20260723,
+      "sphere_float64_le_sha256": "70b34a07197d2b7eca65768ad74a620f2826a7538deb48e3528ec1082e8158e9"
+    },
+    {
+      "seed": 20260724,
+      "sphere_float64_le_sha256": "11b7935efc298339f6ea1e2a9df5b0af6221545eabed0b584b439ed32b3ea98f"
+    },
+    {
+      "seed": 20260725,
+      "sphere_float64_le_sha256": "ce1489855afab07379196295991f257caeb60d5cdd8377b5104487255a40d53c"
+    },
+    {
+      "seed": 20260726,
+      "sphere_float64_le_sha256": "bea28f101fbc359e65b2d665cf6b0f8ba382ae94d946fa810e81d44856390a40"
+    },
+    {
+      "seed": 20260727,
+      "sphere_float64_le_sha256": "8a7711a5fcfbcb77769107838f30c39c6784615fc37302ee54ef6841153832fd"
+    },
+    {
+      "seed": 20260728,
+      "sphere_float64_le_sha256": "e33b30d3b00eb67dd3e0fecb03fd372ceabdf6e8fb7f69d109352680c0bf9615"
+    },
+    {
+      "seed": 20260729,
+      "sphere_float64_le_sha256": "b3fd8023340d6d74ff70a2f81b5b5ae5a198ce4227461fe400feb1a99128a987"
+    },
+    {
+      "seed": 20260730,
+      "sphere_float64_le_sha256": "0ac1c4e1f725eab6b3139f2b3b64fe85108420c9150823af1c3360ba3faeced9"
+    },
+    {
+      "seed": 20260731,
+      "sphere_float64_le_sha256": "e10540723c0d0a74ed8c5b651682f3f7acad9ea5a2bf45cfe2cc0395928f198e"
+    },
+    {
+      "seed": 20260732,
+      "sphere_float64_le_sha256": "7115bbc7e4c5fc5da4ee431a51707989d2ba1c6431a0f678cf5707b735bee334"
+    },
+    {
+      "seed": 20260733,
+      "sphere_float64_le_sha256": "05a495955e3f3104c843c55903ab71a2a5c2d8bf78e1b1e0d19249e3187db3af"
+    },
+    {
+      "seed": 20260734,
+      "sphere_float64_le_sha256": "28f9bbb8467ad3e09904e69fce7215cf4dd9533ddeb0c2ba5bac7f6180caa701"
+    },
+    {
+      "seed": 20260735,
+      "sphere_float64_le_sha256": "a2f076798aee334e848b70f4cbebf45f69aac7da9884b4dc20da7636ef17cd06"
+    },
+    {
+      "seed": 20260736,
+      "sphere_float64_le_sha256": "2531bd6c3eb7836f7036aa9537ed69b1c8faccff5d68be5050da49a4d9eadf48"
+    },
+    {
+      "seed": 20260737,
+      "sphere_float64_le_sha256": "347a176f622d84fcec7b7a2f9f8737166fae3b68903c506b736e789e4fac5f7f"
+    },
+    {
+      "seed": 20260738,
+      "sphere_float64_le_sha256": "6041931aa6bfdb976c7781b97128c6f077f89afdfca6ffde2785ed1a69d44689"
+    },
+    {
+      "seed": 20260739,
+      "sphere_float64_le_sha256": "0d9b805a180323dc9ede4e25fa9bc159cb435454238905fd0165b5120c7dbd50"
+    },
+    {
+      "seed": 20260740,
+      "sphere_float64_le_sha256": "55b599b9dcf77a0e883230fae1f022bb57abb09f981e4d0c01c48ec2ed569b10"
+    },
+    {
+      "seed": 20260741,
+      "sphere_float64_le_sha256": "212ba74a205ece5bd4f74d8c123a40a7678ad29a433261625a3b9bd0a25637c0"
+    },
+    {
+      "seed": 20260742,
+      "sphere_float64_le_sha256": "566f99eff789dba9e5e9567a747c9e743002e3eea1ecbb0ec53fd3a0a2270087"
+    },
+    {
+      "seed": 20260743,
+      "sphere_float64_le_sha256": "8fca7463f85e9e79c8cecf47f9afce51042b523de91f65ab7d10885c141dae05"
+    },
+    {
+      "seed": 20260744,
+      "sphere_float64_le_sha256": "c9d342199e8eabab129a225ad8e4edc123d2de1302d59f97e1fd6c3ed741e37f"
+    },
+    {
+      "seed": 20260745,
+      "sphere_float64_le_sha256": "2ab659d1cb03ad1b50637c803af22b06ffbd8d99b45016c4c12881baf7bcf871"
+    },
+    {
+      "seed": 20260746,
+      "sphere_float64_le_sha256": "bc1e71ed7912ccf6dea33c9a42e3055579113d80450f70589f5cb446a97f48a5"
+    },
+    {
+      "seed": 20260747,
+      "sphere_float64_le_sha256": "a54cfbed10bd7c0fa62a7516548d6e0e4550d9babcddbf22482bf5ef7cdb3569"
+    },
+    {
+      "seed": 20260748,
+      "sphere_float64_le_sha256": "8451cb0f56cf051b3220e6b696448c0eb90ebc4b2813f5aac8a6f87ae6a9cd6d"
+    },
+    {
+      "seed": 20260749,
+      "sphere_float64_le_sha256": "da8607eba20ce07225488a5fba31443e19bf4ff7b56bf50ac7bf003917cbcf0f"
+    }
+  ],
+  "max_front_equation_residual": 6.661338147750939e-16,
+  "references": [
+    {
+      "gamma": 0.5,
+      "front": "convex",
+      "r2_reference": 0.011236828676320587,
+      "sector_order48_dps50": "0.0112368286763205876400280046573740265091884175",
+      "sector_order96_dps70": "0.011236828676320587640028004657374026509188417502398444192123",
+      "sector_refinement_difference": "1.38032876022e-51",
+      "simplex_adaptive_value": 0.011236828676320636,
+      "simplex_error_indicator": 3.119431796205774e-13,
+      "absolute_method_difference": 4.85722573273506e-17,
+      "estimated_absolute_uncertainty": 4e-13
+    },
+    {
+      "gamma": 1.0,
+      "front": "linear",
+      "r2_reference": 0.030080945282262305,
+      "sector_order48_dps50": "0.0300809452822623043998842748983498467336738511",
+      "sector_order96_dps70": "0.0300809452822623043998842748983498467336738511380847214321259",
+      "sector_refinement_difference": "1.50814726736e-54",
+      "simplex_adaptive_value": 0.0300809452822623,
+      "simplex_error_indicator": 2.0577284978664584e-13,
+      "absolute_method_difference": 3.469446951953614e-18,
+      "estimated_absolute_uncertainty": 4e-13
+    },
+    {
+      "gamma": 2.0,
+      "front": "concave",
+      "r2_reference": 0.04529552504006477,
+      "sector_order48_dps50": "0.0452955250400647649799058357359116363242305047",
+      "sector_order96_dps70": "0.0452955250400647649799058357359116363242305047301728342708568",
+      "sector_refinement_difference": "6.03695511159e-53",
+      "simplex_adaptive_value": 0.0452955250400646,
+      "simplex_error_indicator": 1.9172426294280916e-13,
+      "absolute_method_difference": 1.6653345369377348e-16,
+      "estimated_absolute_uncertainty": 4e-13
+    }
+  ],
+  "reference_uncertainty_note": "4e-13 is a conservative numerical estimate informed by quadrature error indicators and method agreement. It is not a certified bound.",
+  "sector_formula": "6 integral_0^1 integral_0^1 u^2*v/((1+u+u*v)^4*(1+v^gamma+(u*v)^gamma)^(1/gamma)) dv du",
+  "gamma_half_substitution": "u=s^2,v=t^2, giving numerator 24*s^5*t^3 and denominator (1+s^2+s^2*t^2)^4*(1+t+s*t)^2",
+  "source_sha256": {
+    "benchmark_lame_3d.py": "86494b482775d9ca8ce811b3ecb238fcafbf57ab5578d200a675024246dfe3c6",
+    "benchmark_integral_r2_dtlz2.py": "084524bd5ec99a470e2049ecad5d82a6c5e309222dc6d32cc692d63acae7374c",
+    "integral_r2_tree_free.py": "7ccdeccf6e73a29c240462d60888c5c263fd125253bbdd908094884d52796004",
+    "integral_r2_perspective.py": "4c3a5ac468a523c8fd2290c9ece1638dd3f917b7e4eede2c4eb707cc463a2e08",
+    "requirements-verification.txt": "08a337215f776b67925282e419ac041d975f51be8e737c7f027a35a1a5c5bede",
+    "requirements-lame.txt": "6b73bf3eb6e217f167aab618d01b320307bf76f4790d111f94c2e7487a632b2f",
+    "test_lame_3d.py": "ea33109704a08869c45ea8ed994c6dcb51a0d100842b807d6675a62f27165080",
+    "integral_r2_3d_dtlz2_cpu_v20260717_045005.csv": "71d162e25f262b35a042d545ba3998213f2c0c40c8f4c7dce595c39811605368"
+  },
+  "output_sha256": {
+    "dtlz2_3d_published_gaps.csv": "162e0515a95e102c411da3b068971a214fa24c64f12fdb00a828e8409b855375",
+    "lame_3d_references.csv": "67a29bf21e19986c528a5f986a56c3f481540feec7d869f4df18127acbaf572f",
+    "lame_3d_summary.csv": "82f1437bfc79543ce0944c8dd2158ec745b9a8672e263342ccf09a4a1bead49c",
+    "lame_3d_trials.csv": "781795a74a1454eb48a548ffebd9fcf9e11495a7dd53ea8480c6b58d1d6992c5"
+  },
+  "checks": {
+    "all_450_trial_gaps_positive": true,
+    "all_nested_prefixes_monotone": true,
+    "front_equation_checked": true,
+    "five_historical_dtlz2_values_reproduced": true
+  }
+}

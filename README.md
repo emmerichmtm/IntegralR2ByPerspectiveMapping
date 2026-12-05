@@ -55,7 +55,7 @@ The reference medians recorded on 3 December 2026 are 0.205994 ms, 0.236511 ms, 
 
 ## Scope of the reproduction
 
-These commands reproduce the three example rows in `verification_results.csv` with the transparent z-sweep implementation. The article's separate tree-free benchmark tables used a different implementation and environment. These new measurements do not replace those table entries. The recovered evaluators and comparison tables described below now cover the reported two-, three-, and four-dimensional implementation checks. The original measurements are retained alongside a separately recorded rerun. The supplement's CPU-time label for the subdivision table still requires review because the recovered driver measures elapsed wall time.
+These commands reproduce the three example rows in `verification_results.csv` with the transparent z-sweep implementation. The article's separate tree-free benchmark tables used a different implementation and environment. These new measurements do not replace those table entries. The recovered evaluators and comparison tables described below now cover the reported two-, three-, and four-dimensional implementation checks. The original measurements are retained alongside a separately recorded rerun. The supplementary Table S2 caption was corrected on 5 December 2026 to identify elapsed wall time, consistent with the recovered driver.
 
 The compiled standalone report is retained as `integral_r2_tchebycheff_perspective_report.pdf`. Its LaTeX source is not currently included in this repository.
 
@@ -90,6 +90,32 @@ The rerun under `reproducibility/rerun-20261203` contains five regenerated CSV f
 
 The historical transcripts identify CPython 3.13.5, NumPy 2.3.5, and a Linux environment. They do not record the historical Shapely or GEOS versions. The current rerun uses the pinned CPython 3.12.2, NumPy 2.3.5, and Shapely 2.1.2 environment. Timing values depend on the machine and are not compared for equality. The DTLZ2 driver measures process CPU time. The subdivision driver and the additional simplex examples measure elapsed wall time with `time.perf_counter`. These distinctions are preserved in the metadata.
 
+## Three-dimensional Lame front benchmarks
+
+`benchmark_lame_3d.py` compares finite samples with continuous-front integral R2 values using the construction of [Emmerich and Deutz (2007), Test Problems Based on Lame Superspheres](https://doi.org/10.1007/978-3-540-70928-2_68), Sections 4 and 5. Their original MATLAB implementations are linked from the [authors' code page](https://moda.liacs.nl/index.php?page=code).
+
+The fronts are `F_gamma = {p >= 0: p1^gamma + p2^gamma + p3^gamma = 1}`. Under the paper's minimization convention, gamma 1/2, 1, and 2 give convex, linear, and concave fronts, respectively. All fronts use ideal point `(0,0,0)` and unit axis intercepts. The gamma 2 front is the positive part of the DTLZ2 unit sphere.
+
+For positive simplex weights, the exact lower envelope is `tau_gamma(w) = (sum_i w_i^(-gamma))^(-1/gamma)`. It is zero on the simplex boundary. If all weighted coordinates are at most `t`, then `1 = sum_i p_i^gamma <= t^gamma sum_i w_i^(-gamma)`. Equality is attained by `p_i = tau_gamma(w)/w_i`. Integrating this envelope gives the continuous-front reference. All values use the unnormalised coordinate measure `dw1 dw2`, with simplex mass 1/2. Multiply by 2 to obtain the normalized average.
+
+The reference calculation uses six symmetric weight sectors. In the sector `w1 <= w2 <= w3`, write `w=(uv,u,1)/(1+u+uv)` for `u,v` in `[0,1]`. Its coordinate Jacobian is `u/(1+u+uv)^3`. The resulting square integral has integrand `6*u^2*v/((1+u+uv)^4*(1+v^gamma+(uv)^gamma)^(1/gamma))`. For gamma 1/2, substituting `u=s^2,v=t^2` removes endpoint square roots. The script compares tensor Gauss-Legendre rules with 48 nodes per coordinate at 50 decimal digits and 96 nodes per coordinate at 70 digits. It independently checks the full simplex with adaptive QUADPACK quadrature using `w=(a,(1-a)b,(1-a)(1-b))` and Jacobian `1-a`.
+
+The numerical reference values are 0.0112368286763206, 0.0300809452822623, and 0.0452955250400648 for gamma 1/2, 1, and 2. A conservative estimated absolute uncertainty of `4e-13` covers the adaptive quadrature error indicators and method differences. This is a numerical uncertainty estimate, not a certified mathematical error bound or a claim that the decimal references are exact.
+
+Each of 30 independent replicates uses `numpy.random.default_rng(seed)` with seeds 20260720 through 20260749. Draw 500 three-dimensional standard normal vectors, take their absolute values, normalize their Euclidean lengths to obtain `v`, and map to `p_i=v_i^(2/gamma)`. The sample sizes are 20, 50, 100, 200, and 500, using nested prefixes and the same underlying `v` for all three exponents. The sphere samples are uniform in surface area. The other fronts use the stated power-map distribution. No axis endpoints are added. The first concave replicate reproduces all five previously published three-dimensional DTLZ2 values.
+
+Install the extra pinned quadrature dependencies in the existing Python 3.12.2 environment. Run the following commands with that environment's Python executable.
+
+```bash
+python -m pip install -r requirements-lame.txt
+python -m unittest -v test_lame_3d test_restored_evaluators test_perspective_timing
+python benchmark_lame_3d.py --output-dir reproduced/lame-3d --check-against reproducibility/lame-3d-20261205
+```
+
+The reference run is stored under `reproducibility/lame-3d-20261205`. It contains the 450 individual trial rows, 15 summary rows with means and sample standard deviations, three continuous references with quadrature diagnostics, and five comparisons for the published DTLZ2 rows. The metadata records the sampling law, all seeds, input hashes, source hashes, dependency versions, and output hashes. Every observed gap is positive, and each nested sequence is nonincreasing in R2. The checker compares 473 scientific rows with relative tolerance `1e-10` and absolute tolerance `1e-12`.
+
+These experiments measure finite-set approximation of the continuous fronts. The results depend on both front geometry and the stated sampling distribution. The existing CPU timing measurements are retained unchanged.
+
 ## Assistance disclosure
 
-OpenAI Codex (Astra Max) assisted with the CPU timing correction, timing statistics, and reproduction checks for this revision. The author remains responsible for the code and results.
+OpenAI Codex (Astra Max) assisted with the CPU timing correction, timing statistics, and reproduction checks for this revision. OpenAI Codex also assisted with the Lame front benchmark code, reference calculations, and verification. The author remains responsible for the code and results.
