@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-06",
+  "python": "3.12.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "arithmetic": "fractions.Fraction from the Python standard library",
+  "independent_method": "Partition the complement of the reciprocal-box union at all finite reciprocal endpoints. Integrate every uncovered cell with the N-dimensional weighted corner formula. Keep infinite endpoints symbolic.",
+  "normalization": "R2bar_N = (N-1)! R2_N. The independent evaluator returns unnormalised R2_N.",
+  "comparison": "Compare (N-1)! times the independently computed value with (2/N) times the separate two-dimensional diagonal integral.",
+  "regression_tests_passed": 24,
+  "new_padding_regression_tests_passed": 5,
+  "test_modules": [
+    "test_exact_padding",
+    "test_hv4d_2012",
+    "test_lame_4d",
+    "test_lame_hv_r2",
+    "test_lame_3d",
+    "test_restored_evaluators",
+    "test_perspective_timing"
+  ],
+  "source_sha256": {
+    "sanity_checks.py": "011afe544af3719b5393964e4a971b2cdc9b534ee9c95115e9c3a1f3c4780f07",
+    "test_exact_padding.py": "da43036e3350ce302b915936ccc499b1ae3aab2d0fc51095710f2ad82ed7ab49",
+    "verify_complexity_gadgets.py": "ea076374c5d2279cdfd036452cc5f18e824ef3f83dfd1e39e6a418704173c21a"
+  },
+  "results": [
+    {
+      "dimension": 2,
+      "points": [
+        [
+          "4",
+          "4/3"
+        ],
+        [
+          "5/2",
+          "5/3"
+        ],
+        [
+          "5/4",
+          "5"
+        ]
+      ],
+      "r2_2": "165/136",
+      "unnormalised_computed": "165/136",
+      "normalized_computed": "165/136",
+      "normalized_predicted": "165/136",
+      "equal": true
+    },
+    {
+      "dimension": 3,
+      "points": [
+        [
+          "4",
+          "4/3",
+          "0"
+        ],
+        [
+          "5/2",
+          "5/3",
+          "0"
+        ],
+        [
+          "5/4",
+          "5",
+          "0"
+        ]
+      ],
+      "r2_2": "165/136",
+      "unnormalised_computed": "55/136",
+      "normalized_computed": "55/68",
+      "normalized_predicted": "55/68",
+      "equal": true
+    },
+    {
+      "dimension": 4,
+      "points": [
+        [
+          "4",
+          "4/3",
+          "0",
+          "0"
+        ],
+        [
+          "5/2",
+          "5/3",
+          "0",
+          "0"
+        ],
+        [
+          "5/4",
+          "5",
+          "0",
+          "0"
+        ]
+      ],
+      "r2_2": "165/136",
+      "unnormalised_computed": "55/544",
+      "normalized_computed": "165/272",
+      "normalized_predicted": "165/272",
+      "equal": true
+    },
+    {
+      "dimension": 5,
+      "points": [
+        [
+          "4",
+          "4/3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "5/2",
+          "5/3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "5/4",
+          "5",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "r2_2": "165/136",
+      "unnormalised_computed": "11/544",
+      "normalized_computed": "33/68",
+      "normalized_predicted": "33/68",
+      "equal": true
+    },
+    {
+      "dimension": 6,
+      "points": [
+        [
+          "4",
+          "4/3",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "5/2",
+          "5/3",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "5/4",
+          "5",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "r2_2": "165/136",
+      "unnormalised_computed": "11/3264",
+      "normalized_computed": "55/136",
+      "normalized_predicted": "55/136",
+      "equal": true
+    }
+  ],
+  "commands": [
+    "python -m unittest -v test_exact_padding test_hv4d_2012 test_lame_4d test_lame_hv_r2 test_lame_3d test_restored_evaluators test_perspective_timing",
+    "python verify_complexity_gadgets.py"
+  ]
+}

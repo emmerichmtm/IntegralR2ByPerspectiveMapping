@@ -90,6 +90,21 @@ The rerun under `reproducibility/rerun-20261203` contains five regenerated CSV f
 
 The historical transcripts identify CPython 3.13.5, NumPy 2.3.5, and a Linux environment. They do not record the historical Shapely or GEOS versions. The current rerun uses the pinned CPython 3.12.2, NumPy 2.3.5, and Shapely 2.1.2 environment. Timing values depend on the machine and are not compared for equality. The DTLZ2 driver measures process CPU time. The subdivision driver and the additional simplex examples measure elapsed wall time with `time.perf_counter`. These distinctions are preserved in the metadata.
 
+## Independent exact zero-padding check
+
+`sanity_checks.py` now constructs the zero-padded reciprocal-diagonal instances in dimensions 2 through 6 and evaluates each instance independently with `fractions.Fraction`. The validator partitions reciprocal space at every finite box endpoint and integrates the uncovered cells with the weighted corner formula. Infinite endpoints remain symbolic. The independent evaluator does not call the two-dimensional diagonal formula or use the padding identity.
+
+The comparison distinguishes the unnormalised integral `R2` from the simplex-normalized average `R2bar = (N-1)! R2`. The normalized identity is `R2bar_N = (2/N) R2bar_2`. The corresponding unnormalised factor is `2/(N!)`. A mismatch raises an assertion before any success message is printed.
+
+Run the following commands with Python 3.12.2. These checks use only the standard library.
+
+```bash
+python -m unittest -v test_exact_padding
+python verify_complexity_gadgets.py
+```
+
+The five new regression tests cover analytic singleton values, normalization, multiple rational fronts, duplicate and dominated points, zero coordinates, and rejection of an incorrect independent result. Exact fractions, input points, source hashes, environment details, and the recorded check and test output are stored under `reproducibility/padding-check-20261206`. All five new tests and the nineteen existing evaluator and benchmark tests passed together. The historical benchmark data and timings are unchanged.
+
 ## Three-dimensional Lame front benchmarks
 
 `benchmark_lame_3d.py` compares finite samples with continuous-front integral R2 values using the construction of [Emmerich and Deutz (2007), Test Problems Based on Lame Superspheres](https://doi.org/10.1007/978-3-540-70928-2_68), Sections 4 and 5. Their original MATLAB implementations are linked from the [authors' code page](https://moda.liacs.nl/index.php?page=code).

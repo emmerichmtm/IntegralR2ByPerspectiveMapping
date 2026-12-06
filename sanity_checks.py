@@ -79,18 +79,77 @@ def check_reciprocal_diagonal() -> None:
     print()
 
 
-def check_fixed_dimensional_padding() -> None:
+def exact_r2_reciprocal_grid(points: Sequence[Sequence[Fraction]]) -> Fraction:
+    """Integrate the reciprocal-box complement with exact rational arithmetic.
+
+    This small-instance validator partitions every coordinate at all finite
+    reciprocal endpoints. None denotes an infinite upper endpoint. It does
+    not use the zero-padding identity or the reciprocal-diagonal evaluator.
+    The returned value is the unnormalised coordinate-simplex integral.
+    """
+    points = [tuple(Fraction(value) for value in point) for point in points]
+    if not points or len(points[0]) < 2:
+        raise ValueError("a nonempty point set in at least two dimensions is required")
+    dimension = len(points[0])
+    if any(len(point) != dimension or any(value < 0 for value in point)
+           for point in points):
+        raise ValueError("points must have equal dimension and nonnegative coordinates")
+    corners = [tuple(1 / value if value else None for value in point)
+               for point in points]
+    intervals = []
+    for axis in range(dimension):
+        cuts = sorted({Fraction(0)} | {
+            corner[axis] for corner in corners if corner[axis] is not None
+        })
+        endpoints = cuts + [None]
+        intervals.append(list(zip(endpoints[:-1], endpoints[1:])))
+
+    total = Fraction(0)
+    for cell in product(*intervals):
+        # The grid contains every box boundary. Its open cells are therefore
+        # wholly inside or outside the union. Shared boundaries have measure zero.
+        covered = any(all(upper is None or bounds[0] < upper
+                          for bounds, upper in zip(cell, corner))
+                      for corner in corners)
+        if covered:
+            continue
+        corner_sum = Fraction(0)
+        for choices in product((0, 1), repeat=dimension):
+            vertex = [cell[axis][choice] for axis, choice in enumerate(choices)]
+            if any(value is None for value in vertex):
+                continue
+            denominator = sum(vertex, Fraction(0))
+            if denominator <= 0:
+                raise ValueError("an uncovered cell must be separated from the origin")
+            sign = -1 if sum(choices) % 2 else 1
+            corner_sum += sign / denominator
+        total += corner_sum / factorial(dimension)
+    return total
+
+
+def check_fixed_dimensional_padding() -> List[dict]:
     params = [Fraction(1, 4), Fraction(2, 5), Fraction(4, 5)]
     r2_2 = r2_reciprocal_diagonal(params)
-    N = 5
-    predicted = Fraction(2, N) * r2_2
-
     print("Fixed-dimensional padding check")
-    print(f"  N = {N}")
     print(f"  R2_2 = {r2_2}")
-    print(f"  R2_N(predicted) = {predicted}")
-    print("  R2_N(predicted) = (2/N) R2_2: verified exactly")
+    rows = []
+    for N in range(2, 7):
+        padded = [(1 / s, 1 / (1 - s)) + (Fraction(0),) * (N - 2)
+                  for s in params]
+        unnormalised = exact_r2_reciprocal_grid(padded)
+        computed = factorial(N - 1) * unnormalised
+        predicted = Fraction(2, N) * r2_2
+        if computed != predicted:
+            raise AssertionError(f"padding identity failed for N={N}: {computed} != {predicted}")
+        print(f"  N={N}: unnormalised R2={unnormalised}")
+        print(f"    normalized computed={computed}, predicted={predicted}")
+        rows.append({"dimension": N, "points": [[str(x) for x in p] for p in padded],
+                     "r2_2": str(r2_2), "unnormalised_computed": str(unnormalised),
+                     "normalized_computed": str(computed),
+                     "normalized_predicted": str(predicted), "equal": True})
+    print("  Independent exact comparison passed for N=2,3,4,5,6.")
     print()
+    return rows
 
 
 def satisfies(assignment: Tuple[int, ...], clauses: Sequence[Sequence[int]]) -> bool:

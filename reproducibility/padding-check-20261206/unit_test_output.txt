@@ -1,0 +1,29 @@
+test_check_rejects_an_incorrect_independent_value (test_exact_padding.ExactPaddingTests.test_check_rejects_an_incorrect_independent_value) ... ok
+test_multiple_point_sets (test_exact_padding.ExactPaddingTests.test_multiple_point_sets) ... ok
+test_normalization_on_padded_singleton (test_exact_padding.ExactPaddingTests.test_normalization_on_padded_singleton) ... ok
+test_symmetric_singletons (test_exact_padding.ExactPaddingTests.test_symmetric_singletons) ... ok
+test_zero_and_dominated_points (test_exact_padding.ExactPaddingTests.test_zero_and_dominated_points) ... ok
+test_exact_volume_with_ties_dominance_and_boundary (test_hv4d_2012.Hv4d2012Tests.test_exact_volume_with_ties_dominance_and_boundary) ... ok
+test_r2_against_nested_evaluator_and_homogeneity (test_hv4d_2012.Hv4d2012Tests.test_r2_against_nested_evaluator_and_homogeneity) ... ok
+test_random_integer_sets_against_inclusion_exclusion (test_hv4d_2012.Hv4d2012Tests.test_random_integer_sets_against_inclusion_exclusion) ... ok
+test_signed_box_indicator_on_all_grid_cells (test_hv4d_2012.Hv4d2012Tests.test_signed_box_indicator_on_all_grid_cells) ... ok
+test_front_equation_and_axis_intercepts (test_lame_4d.Lame4dTests.test_front_equation_and_axis_intercepts) ... ok
+test_grid_check_against_exact_inclusion_exclusion (test_lame_4d.Lame4dTests.test_grid_check_against_exact_inclusion_exclusion) ... ok
+test_all_three_100_point_fronts_against_independent_slicing (test_lame_hv_r2.HypervolumeTests.test_all_three_100_point_fronts_against_independent_slicing) ... ok
+test_exact_singleton_and_two_box_union (test_lame_hv_r2.HypervolumeTests.test_exact_singleton_and_two_box_union) ... ok
+test_ties_dominated_points_and_reference_boundary (test_lame_hv_r2.HypervolumeTests.test_ties_dominated_points_and_reference_boundary) ... ok
+test_axes_and_front_equation (test_lame_3d.LameFrontTests.test_axes_and_front_equation) ... ok
+test_envelope_symmetry_boundary_and_attainment (test_lame_3d.LameFrontTests.test_envelope_symmetry_boundary_and_attainment) ... ok
+test_exact_two_dimensional_linear_reference (test_lame_3d.LameFrontTests.test_exact_two_dimensional_linear_reference) ... ok
+test_three_shapes_against_independent_arrangements (test_lame_3d.LameFrontTests.test_three_shapes_against_independent_arrangements) ... ok
+test_published_decomposition_is_disjoint (test_restored_evaluators.RestoredEvaluatorTests.test_published_decomposition_is_disjoint) ... ok
+test_symmetric_singleton (test_restored_evaluators.RestoredEvaluatorTests.test_symmetric_singleton) ... ok
+test_zero_padding_with_ties_and_dominated_points (test_restored_evaluators.RestoredEvaluatorTests.test_zero_padding_with_ties_and_dominated_points) ... ok
+test_coarse_clock_is_resolved_by_batching (test_perspective_timing.CpuTimingTests.test_coarse_clock_is_resolved_by_batching) ... ok
+test_invalid_configuration_is_rejected (test_perspective_timing.CpuTimingTests.test_invalid_configuration_is_rejected) ... ok
+test_stalled_clock_raises_instead_of_inventing_a_duration (test_perspective_timing.CpuTimingTests.test_stalled_clock_raises_instead_of_inventing_a_duration) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.266s
+
+OK
