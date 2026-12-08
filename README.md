@@ -2,6 +2,21 @@
 
 This directory contains a compiled standalone report and Python verification code for computing the integral R2 indicator by the Tchebycheff shadow perspective mapping.
 
+## Code and data for the ECJ revision
+
+The code and data for revision ECJ-2026-265R1 are preserved in the [complete reproducibility snapshot](https://github.com/emmerichmtm/IntegralR2ByPerspectiveMapping/tree/3d56f2cfcc73602aeaca24f6579ee4dc47a69ee7). This snapshot contains all experiments and checks listed below. Use it when reproducing the article. The historical versions identify when each part was added and do not need to be assembled separately.
+
+| Experiment or check | Files and recorded results | Historical version |
+|---|---|---|
+| Three-example verification and corrected CPU timings | `integral_r2_perspective.py`, `verification_results.csv`, and `verification_results.metadata.json` | [b0d4f4821ac0](https://github.com/emmerichmtm/IntegralR2ByPerspectiveMapping/tree/b0d4f4821ac0b1fa86e69ca7a5b4f16aa2b043b2) |
+| Restored evaluators and comparison tables | `reproduce_comparison_tables.py`, `reproducibility/restoration_manifest.json`, and `reproducibility/rerun-20261203` | [7f29c5e0436f](https://github.com/emmerichmtm/IntegralR2ByPerspectiveMapping/tree/7f29c5e0436fa00acea0fe12789ae6755bb29575) |
+| Three-dimensional Lame fronts and continuous-front references | `benchmark_lame_3d.py` and `reproducibility/lame-3d-20261205` | [1cb80a7f257d](https://github.com/emmerichmtm/IntegralR2ByPerspectiveMapping/tree/1cb80a7f257d3b9a1b357aa6c8c886b95ffbbebe) |
+| Three-dimensional HV and R2 scaling from 100 to 800 points | `benchmark_lame_scaling.py`, `plot_lame_scaling.py`, and `reproducibility/lame-scaling-20261205` | [2f275d6d60b6](https://github.com/emmerichmtm/IntegralR2ByPerspectiveMapping/tree/2f275d6d60b607fcb9ff84ac3245e7cde49341a9) |
+| Four-dimensional HV and R2 scaling with the CCCG 2012 sweep | `integral_r2_hv4d_2012.py`, `benchmark_lame_4d_scaling.py`, and `reproducibility/lame-4d-scaling-20261205` | [fb5fca239b1a](https://github.com/emmerichmtm/IntegralR2ByPerspectiveMapping/tree/fb5fca239b1afbb8e52f4a6560fde452aaca5747) |
+| Independent exact zero-padding check | `sanity_checks.py`, `test_exact_padding.py`, and `reproducibility/padding-check-20261206` | [3d56f2cfcc73](https://github.com/emmerichmtm/IntegralR2ByPerspectiveMapping/tree/3d56f2cfcc73602aeaca24f6579ee4dc47a69ee7) |
+
+The sections below give the reproduction commands, pinned Python and dependency versions, random seeds, input and source hashes, raw timing batches, and compute environments. They distinguish the transparent z-sweep verification from the tree-free benchmarks, the historical measurements from later reruns, and elapsed wall time from process CPU time. The three-dimensional scaling section supplies the refreshed 100-point measurements used in the article. The four-dimensional scaling section supplies the signed-sweep results and keeps the earlier nested-evaluator measurements separate.
+
 ## Files
 
 - `integral_r2_tchebycheff_perspective_report.pdf` is the compiled report.
