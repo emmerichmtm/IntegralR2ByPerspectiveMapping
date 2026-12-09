@@ -172,7 +172,7 @@ The archive contains all 300 sampled points, three result rows, 42 raw CPU batch
 
 ## HV and integral R2 scaling from 100 to 800 points
 
-`benchmark_lame_scaling.py` extends the timing experiment to nested samples of 100, 200, 400, and 800 points per front. All sizes were measured in one new run with sampling seed 20260720. HV uses reference point `(1,1,1)`, and integral R2 uses ideal point `(0,0,0)`. The older 100-point archive above is retained. The article's Table 3 now uses the 100-point measurements from this extended run.
+`benchmark_lame_scaling.py` extends the timing experiment to nested samples of 100, 200, 400, and 800 points per front. All sizes were measured in one new run with sampling seed 20260720. HV uses reference point `(1,1,1)`, and integral R2 uses ideal point `(0,0,0)`. The older 100-point archive above is retained. Table S7 in the supplementary material uses the 100-point measurements from this extended run.
 
 The compute environment was 64-bit Windows 11 (build 26200) with an AMD Ryzen 7 5800H processor, 8 physical cores, 16 logical processors, and 15.86 GiB of OS-visible physical memory. The run used CPython 3.12.2 and NumPy 2.3.5. Both indicator routines are single-threaded. SciPy 1.16.3, mpmath 1.3.0, and Shapely 2.1.2 are also pinned in the reproduction environment. Matplotlib 3.10.7 creates the plots after timing. Complete package pins are in `requirements-lame-scaling.txt`.
 
